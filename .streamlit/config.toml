@@ -1,0 +1,12 @@
+# Tampilan website Streamlit (warna sama dengan versi laptop)
+[theme]
+primaryColor = "#2f7a3d"
+backgroundColor = "#edf1e8"
+secondaryBackgroundColor = "#fbfcf8"
+textColor = "#1d3326"
+
+[server]
+maxUploadSize = 10      # batas ukuran foto unggahan (MB)
+
+[browser]
+gatherUsageStats = false

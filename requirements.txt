@@ -7,3 +7,8 @@ ultralytics>=8.3.0      # YOLOv8 (sudah termasuk PyTorch, OpenCV, PyYAML)
 roboflow>=1.1.0         # download dataset dari Roboflow
 flask>=3.0.0            # website
 opencv-python>=4.8.0    # kamera dan gambar
+
+# Versi website online (Streamlit) dan database
+streamlit>=1.68
+sqlalchemy>=2.0
+psycopg2-binary>=2.9

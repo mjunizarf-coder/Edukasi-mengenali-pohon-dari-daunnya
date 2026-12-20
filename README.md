@@ -14,6 +14,7 @@ Dekatkan satu helai daun ke kamera. Sistem mengenali pohonnya, mengajak pengguna
 - **Kartu pohon** dengan galeri foto (pohon, daun, bunga, buah) dan 5 tab informasi
 - **Kamus istilah daun** bergambar (jenis, bentuk, tepi daun)
 - **Data edukasi terpisah** di `data/pohon.json`: bisa diubah tanpa training ulang
+- **Versi website online (Streamlit)** yang bisa dibuka lewat link, lengkap dengan papan skor dan statistik deteksi di database
 
 <!-- Tangkapan layar: simpan di docs/gambar/ dengan nama permainan.jpg, kartu.jpg, koleksi.jpg,
      lalu tulis di sini, contoh: ![Permainan tebak pohon](docs/gambar/permainan.jpg) -->
@@ -57,6 +58,7 @@ Ingin melatih model sendiri dari dataset? Isi API key Roboflow di file `.env`, l
 | [Metodologi](docs/metodologi.md) | Latar belakang, alur sistem, deteksi dan klasifikasi, library, evaluasi |
 | [Menjalankan di komputer lain (deploy)](docs/deploy.md) | Cara orang lain menjalankan program, akses dari HP lewat WiFi, masalah umum |
 | [Upload ke GitHub](docs/upload-github.md) | Cara mengunggah dan memperbarui proyek ini di GitHub |
+| [Website online (Streamlit) dan database](docs/deploy-streamlit.md) | Menjalankan versi Streamlit, menyiapkan database Supabase, dan deploy ke Streamlit Community Cloud |
 
 ---
 
@@ -73,6 +75,7 @@ deteksi-pohon-daun/
 ├── 2_train_yolo.py         ← langkah 2: training YOLOv8
 ├── 3_run_yolo.py           ← langkah 3: tes deteksi lewat jendela kamera
 ├── 4_run_website.py        ← langkah 4: menjalankan website edukasi
+├── streamlit_app.py        ← versi website online (Streamlit), dibantu streamlit_*.py
 │
 ├── data_pohon.py           ← fungsi membaca dan melengkapi data pohon
 ├── unduh_foto_pohon.py     ← alat bantu mengunduh foto galeri berlisensi terbuka

@@ -27,3 +27,8 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Database lokal dan rahasia Streamlit
+.streamlit/secrets.toml
+data/riwayat.db
+tempCodeRunnerFile.py
