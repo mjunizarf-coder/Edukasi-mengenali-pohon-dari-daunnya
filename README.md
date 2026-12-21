@@ -118,10 +118,12 @@ YOLOv8 menemukan letak daun (kotak/bounding box) sekaligus menentukan jenis poho
 
 | Metrik | Nilai |
 |---|---|
-| Precision | *isi dari hasil training* |
-| Recall | *isi dari hasil training* |
-| mAP50 | *isi dari hasil training* |
-| mAP50-95 | *isi dari hasil training* |
+| Precision | 0,824 |
+| Recall | 0,755 |
+| mAP50 | 0,816 |
+| mAP50-95 | 0,754 |
+
+Nilai pada data validasi, model terbaik di epoch 36 (YOLOv8n, 640 px).
 
 Grafik lengkap (loss, mAP, confusion matrix) dibuat otomatis di `hasil_training/daun_pohon/`. Salin `results.png` dan `confusion_matrix.png` ke `docs/gambar/` jika ingin ditampilkan di sini.
 
