@@ -1,0 +1,9 @@
+# Persyaratan versi
+# Python yang disarankan: 3.10 atau 3.11 (minimal 3.9)
+#
+# Cara install:  pip install -r requirements.txt
+
+ultralytics>=8.3.0      # YOLOv8 (sudah termasuk PyTorch, OpenCV, PyYAML)
+roboflow>=1.1.0         # download dataset dari Roboflow
+flask>=3.0.0            # website
+opencv-python>=4.8.0    # kamera dan gambar

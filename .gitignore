@@ -1,0 +1,29 @@
+# ---------- Rahasia ----------
+# Berisi API key Roboflow, jangan pernah diunggah
+.env
+
+# ---------- Data besar / bisa dibuat ulang ----------
+dataset/
+hasil_training/
+runs/
+pilihan_foto/
+cadangan_github/
+
+# ---------- Model ----------
+# Hanya model hasil training yang diunggah (sekitar 6 MB)
+*.pt
+!model/best.pt
+
+# ---------- Python ----------
+*.log
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# ---------- Sistem operasi dan editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

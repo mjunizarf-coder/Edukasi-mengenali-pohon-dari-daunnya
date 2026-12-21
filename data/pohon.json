@@ -1,0 +1,1004 @@
+{
+  "angsana": {
+    "nama": "Angsana",
+    "nama_latin": "Pterocarpus indicus",
+    "nama_lain": "Sonokembang, narra (Filipina)",
+    "deskripsi": "Pohon peneduh besar dengan ranting yang menjuntai dan tajuk berbentuk kubah. Kayunya merah dan berkualitas tinggi, dan bunganya kuning harum.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Fabales",
+      "famili": "Fabaceae",
+      "genus": "Pterocarpus"
+    },
+    "asal": "Asia Tenggara: Myanmar selatan, Semenanjung Malaya, Indonesia, Filipina, sampai Papua dan Kepulauan Solomon",
+    "habitat": "Hutan hujan tropis dataran rendah; tahan ditanam di tanah padat perkotaan sebagai pohon tepi jalan",
+    "tinggi": "Hingga sekitar 33 m",
+    "tinggi_maks": 33,
+    "profil_daun": {
+      "jenis": "majemuk_menyirip",
+      "bentuk": "bulat_telur",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun majemuk menyirip dengan anak daun tersusun berselang-seling",
+      "Anak daun bulat telur lebar hingga jorong dengan ujung meruncing",
+      "Permukaan anak daun licin di kedua sisi",
+      "Ranting muda menjuntai sehingga daun tampak bergelantungan"
+    ],
+    "ciri_pohon": "Batang besar, sering berbanir (akar papan) di pangkalnya. Tajuk lebar berbentuk kubah dengan cabang yang melengkung ke bawah.",
+    "bunga": "Bunga kecil berwarna kuning cerah dan harum, tersusun dalam tandan. Bunga mekar serempak dan cepat gugur, sehingga tanah di bawah pohon tampak kuning.",
+    "buah_biji": "Buah polong pipih berbentuk cakram bulat berdiameter 3–5 cm, dikelilingi sayap tipis seperti kertas. Di tengahnya ada 1–2 biji. Nama Pterocarpus sendiri berarti 'biji bersayap'.",
+    "perkembangbiakan": [
+      "Generatif: dari biji. Buah bersayap yang kering terbawa angin, aliran air, bahkan arus laut",
+      "Vegetatif: stek cabang dan ranting. Cara ini paling sering dipakai karena stek angsana cepat tumbuh"
+    ],
+    "manfaat": [
+      "Pohon peneduh jalan dan taman",
+      "Kayunya bernilai tinggi untuk mebel",
+      "Getah merahnya (kino) dan daun mudanya dipakai dalam pengobatan tradisional"
+    ],
+    "fakta_unik": "Angsana adalah pohon nasional Filipina, di sana dikenal dengan nama narra.",
+    "petunjuk": "Rantingku menjuntai ke bawah. Buahku pipih bulat dengan sayap tipis, jadi bisa terbang terbawa angin.",
+    "kuis": [
+      {
+        "tanya": "Apa arti nama genus Pterocarpus pada angsana?",
+        "pilihan": [
+          "Biji bersayap",
+          "Daun berduri",
+          "Batang merah"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Pterocarpus berarti biji bersayap. Buahnya pipih dengan sayap tipis sehingga bisa terbang terbawa angin."
+      },
+      {
+        "tanya": "Cara memperbanyak angsana yang paling sering dipakai karena cepat tumbuh?",
+        "pilihan": [
+          "Stek cabang",
+          "Spora",
+          "Umbi"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Angsana mudah diperbanyak dengan stek cabang atau ranting, jadi banyak ditanam sebagai pohon peneduh."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "angsana_pohon.jpg",
+      "daun": "angsana_daun.jpg",
+      "bunga": "angsana_bunga.jpg",
+      "buah": "angsana_buah.jpg"
+    }
+  },
+  "bakau_hitam": {
+    "nama": "Bakau Hitam",
+    "nama_latin": "Rhizophora mucronata",
+    "nama_lain": "Bakau, bakau kurap, bakau jangkar",
+    "deskripsi": "Pohon mangrove yang hidup di pantai berlumpur dan muara sungai. Akarnya yang mencuat seperti tongkat membuatnya kokoh menahan ombak.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Malpighiales",
+      "famili": "Rhizophoraceae",
+      "genus": "Rhizophora"
+    },
+    "asal": "Pesisir Afrika Timur dan kawasan Indo-Pasifik, termasuk Indonesia",
+    "habitat": "Tepi muara, sungai pasang surut, dan pantai rendah yang tergenang air laut setiap hari",
+    "tinggi": "Hingga 27–30 m",
+    "tinggi_maks": 30,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "jorong",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal, tebal, dan kaku seperti kulit",
+      "Bentuk jorong lebar dengan ujung berduri kecil (mucro). Dari ciri inilah nama mucronata berasal",
+      "Permukaan bawah daun berbintik-bintik kecil",
+      "Daun tersusun berhadapan, mengumpul di ujung ranting"
+    ],
+    "ciri_pohon": "Punya akar tunjang yang keluar dari pangkal batang dan melengkung masuk ke lumpur seperti kaki laba-laba. Akar ini menopang pohon dan membantu bernapas di tanah yang tergenang.",
+    "bunga": "Bunga kecil berwarna putih kekuningan, tumbuh berkelompok di ketiak daun.",
+    "buah_biji": "Buahnya kecil, tetapi bijinya sudah berkecambah selagi masih menempel di pohon. Kecambah ini disebut propagul: panjang seperti tombak dan bisa lebih dari 40 cm.",
+    "perkembangbiakan": [
+      "Vivipar: biji berkecambah di pohon induk lalu tumbuh menjadi propagul",
+      "Propagul jatuh dan menancap di lumpur, atau hanyut terbawa air sampai menemukan tempat baru",
+      "Dalam penanaman mangrove, propagul langsung ditancapkan di lumpur pantai"
+    ],
+    "manfaat": [
+      "Melindungi pantai dari abrasi dan ombak",
+      "Tempat berkembang biak ikan, udang, dan kepiting",
+      "Kulit kayunya mengandung tanin untuk pewarna dan penyamak"
+    ],
+    "fakta_unik": "Bakau hitam termasuk tumbuhan vivipar: anaknya sudah tumbuh sebelum lepas dari pohon induk, mirip hewan yang melahirkan.",
+    "petunjuk": "Aku tinggal di pantai berlumpur. Akarku mencuat seperti kaki laba-laba, dan anakku tumbuh panjang seperti tombak sebelum jatuh dari pohon.",
+    "kuis": [
+      {
+        "tanya": "Apa nama kecambah panjang yang tumbuh dari biji bakau saat masih di pohon?",
+        "pilihan": [
+          "Propagul",
+          "Spora",
+          "Umbi"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Propagul adalah kecambah bakau yang tumbuh di pohon induk, lalu jatuh dan menancap di lumpur."
+      },
+      {
+        "tanya": "Di mana bakau hitam hidup secara alami?",
+        "pilihan": [
+          "Pantai berlumpur dan muara",
+          "Pegunungan tinggi",
+          "Gurun pasir"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Bakau hidup di daerah pasang surut seperti muara dan pantai berlumpur yang tergenang air laut."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "bakau_hitam_pohon.jpg",
+      "daun": "bakau_hitam_daun.jpg",
+      "bunga": "bakau_hitam_bunga.jpg",
+      "buah": "bakau_hitam_buah.jpg"
+    }
+  },
+  "glodokan": {
+    "nama": "Glodokan",
+    "nama_latin": "Monoon longifolium",
+    "nama_lain": "Glodokan tiang, Polyalthia longifolia (nama lama)",
+    "deskripsi": "Pohon ramping yang tumbuh meninggi seperti tiang. Sering ditanam berjajar sebagai pagar hidup di kampus dan perkantoran.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Magnoliales",
+      "famili": "Annonaceae",
+      "genus": "Monoon"
+    },
+    "asal": "India dan Sri Lanka",
+    "habitat": "Daerah tropis dataran rendah; tahan panas dan cocok ditanam di perkotaan",
+    "tinggi": "Umumnya 10–15 m",
+    "tinggi_maks": 15,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "lanset",
+      "tepi": "bergelombang"
+    },
+    "ciri_daun": [
+      "Daun tunggal, sempit memanjang berbentuk lanset",
+      "Tepi daun bergelombang",
+      "Hijau tua mengkilap dan menggantung ke bawah di sepanjang batang"
+    ],
+    "ciri_pohon": "Tajuk ramping meruncing ke atas seperti tiang atau kerucut, dengan cabang pendek yang menjuntai.",
+    "bunga": "Bunga kecil berwarna hijau pucat berbentuk bintang, tidak mencolok karena tertutup daun.",
+    "buah_biji": "Buah kecil bulat telur tumbuh bergerombol, hijau saat muda lalu menjadi ungu kehitaman saat masak. Setiap buah berisi satu biji.",
+    "perkembangbiakan": [
+      "Generatif: dari biji",
+      "Biji tersebar luas karena buahnya dimakan burung dan kelelawar"
+    ],
+    "manfaat": [
+      "Pagar hidup dan pembatas area",
+      "Peredam suara dan penahan debu",
+      "Tanaman hias di kampus dan perkantoran"
+    ],
+    "fakta_unik": "Batangnya yang lurus tinggi dulu dipakai sebagai tiang kapal, sehingga dalam bahasa Inggris disebut mast tree (pohon tiang kapal).",
+    "petunjuk": "Tubuhku ramping meninggi seperti tiang. Daunku sempit panjang dengan tepi bergelombang dan menggantung ke bawah.",
+    "kuis": [
+      {
+        "tanya": "Bagaimana bentuk tajuk glodokan tiang?",
+        "pilihan": [
+          "Ramping meruncing seperti tiang",
+          "Lebar seperti payung",
+          "Bulat pendek seperti bola"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Tajuk glodokan ramping meruncing ke atas, makanya cocok jadi pagar hidup."
+      },
+      {
+        "tanya": "Hewan apa yang membantu menyebarkan biji glodokan?",
+        "pilihan": [
+          "Burung dan kelelawar",
+          "Semut",
+          "Ikan"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Buah glodokan dimakan burung dan kelelawar, lalu bijinya tersebar ke tempat lain."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "glodokan_pohon.jpg",
+      "daun": "glodokan_daun.jpg",
+      "bunga": "glodokan_bunga.jpg",
+      "buah": "glodokan_buah.jpg"
+    }
+  },
+  "jati": {
+    "nama": "Jati",
+    "nama_latin": "Tectona grandis",
+    "nama_lain": "Teak (Inggris)",
+    "deskripsi": "Pohon penghasil kayu jati yang terkenal kuat dan awet. Daunnya sangat lebar dan gugur saat musim kemarau.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Lamiales",
+      "famili": "Lamiaceae",
+      "genus": "Tectona"
+    },
+    "asal": "India, Myanmar, Laos, dan Thailand; sudah ditanam di Jawa sejak ratusan tahun lalu",
+    "habitat": "Hutan tropis gugur daun dengan musim kemarau yang jelas; butuh banyak cahaya dan tanah dengan drainase baik",
+    "tinggi": "30–40 m",
+    "tinggi_maks": 40,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "bulat_telur",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal sangat besar, sekitar 30 × 20 cm; daun pohon muda bisa sepanjang 1 m",
+      "Bentuk jorong hingga bulat telur, tersusun berhadapan",
+      "Permukaan atas licin, permukaan bawah berbulu halus dengan bintik kelenjar merah",
+      "Daun muda bila diremas mengeluarkan warna merah"
+    ],
+    "ciri_pohon": "Batang lurus dengan kulit cokelat berserat. Pohon meranggas (menggugurkan daun) selama 3–4 bulan pada paruh akhir musim kemarau.",
+    "bunga": "Bunga kecil putih keunguan, tersusun dalam malai besar di ujung ranting, dan diserbuki serangga.",
+    "buah_biji": "Buah bulat berdiameter 1,2–1,8 cm, terbungkus kelopak yang menggelembung seperti balon. Kulit bijinya keras, dan buah tersebar oleh angin sejauh 10–15 m atau terbawa air hujan.",
+    "perkembangbiakan": [
+      "Generatif: dari biji. Kulit bijinya keras sehingga lama berkecambah",
+      "Vegetatif: stek pucuk dan kultur jaringan, dipakai untuk bibit jati unggul yang cepat panen"
+    ],
+    "manfaat": [
+      "Kayu jati untuk mebel, rumah, dan kapal karena kuat dan tahan rayap",
+      "Daunnya dipakai sebagai pembungkus makanan dan membantu pembuatan tempe",
+      "Daun mudanya dipakai sebagai pewarna merah alami"
+    ],
+    "fakta_unik": "Nama grandis dalam bahasa Latin berarti 'besar', sesuai daunnya yang termasuk paling lebar di antara pohon-pohon di sekitarmu.",
+    "petunjuk": "Daunku termasuk yang paling lebar, kasar di bagian bawah, dan gugur saat kemarau. Kayuku terkenal kuat untuk mebel.",
+    "kuis": [
+      {
+        "tanya": "Apa yang terjadi pada pohon jati saat musim kemarau?",
+        "pilihan": [
+          "Menggugurkan daun (meranggas)",
+          "Berbuah lebat",
+          "Daunnya berubah biru"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Jati meranggas 3–4 bulan saat kemarau untuk menghemat air."
+      },
+      {
+        "tanya": "Apa yang keluar dari daun jati muda saat diremas?",
+        "pilihan": [
+          "Warna merah",
+          "Getah putih",
+          "Bau jeruk"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Daun jati muda mengandung zat warna merah dan dulu dipakai sebagai pewarna alami."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "jati_pohon.jpg",
+      "daun": "jati_daun.jpg",
+      "bunga": "jati_bunga.jpg",
+      "buah": "jati_buah.jpg"
+    }
+  },
+  "kelengkeng": {
+    "nama": "Kelengkeng",
+    "nama_latin": "Dimocarpus longan",
+    "nama_lain": "Lengkeng, longan, mata naga (dragon's eye)",
+    "deskripsi": "Pohon buah bertajuk rimbun yang menghasilkan buah kecil bulat berkulit cokelat dengan daging bening dan manis.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Sapindales",
+      "famili": "Sapindaceae",
+      "genus": "Dimocarpus"
+    },
+    "asal": "Cina selatan, Myanmar, India, Sri Lanka, hingga Indocina",
+    "habitat": "Daerah tropis hingga subtropis; tahan kering tetapi tidak tahan tanah yang tergenang air",
+    "tinggi": "Umumnya 9–12 m, di alam bisa lebih tinggi",
+    "tinggi_maks": 12,
+    "profil_daun": {
+      "jenis": "majemuk_menyirip",
+      "bentuk": "jorong",
+      "tepi": "bergelombang"
+    },
+    "ciri_daun": [
+      "Daun majemuk menyirip genap dengan 6–9 pasang anak daun",
+      "Anak daun jorong, tebal seperti kulit, dengan ujung tumpul",
+      "Permukaan atas hijau tua mengkilap, tepi daun bergelombang"
+    ],
+    "ciri_pohon": "Pohon simetris dan selalu hijau dengan tajuk rapat. Cabangnya panjang menyebar dan sedikit menjuntai.",
+    "bunga": "Bunga kecil kekuningan dalam malai tegak di ujung ranting. Ada bunga jantan, bunga betina, dan bunga sempurna dalam satu malai.",
+    "buah_biji": "Buah bulat berdiameter 2,2–3,6 cm dengan kulit cokelat tipis. Daging buahnya (salut biji) bening, manis, dan tidak lengket pada bijinya. Bijinya bulat, hitam mengkilap.",
+    "perkembangbiakan": [
+      "Vegetatif: cangkok, cara paling populer dengan keberhasilan 80–90%",
+      "Vegetatif: okulasi dan sambung pucuk",
+      "Generatif: biji jarang dipakai karena baru berbuah setelah 7–8 tahun dan sifatnya tidak sama dengan induk"
+    ],
+    "manfaat": [
+      "Buahnya dimakan segar, dikalengkan, atau dikeringkan",
+      "Pohon peneduh di pekarangan"
+    ],
+    "fakta_unik": "Disebut mata naga karena biji hitamnya yang terlihat di balik daging bening mirip bola mata.",
+    "petunjuk": "Buahku kecil bulat berkulit cokelat, dagingnya bening manis, dan bijiku hitam mengkilap seperti bola mata.",
+    "kuis": [
+      {
+        "tanya": "Cara memperbanyak kelengkeng yang paling populer?",
+        "pilihan": [
+          "Cangkok",
+          "Spora",
+          "Umbi"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Kelengkeng paling sering dicangkok. Hasilnya cepat berbuah dan sifatnya sama dengan induk."
+      },
+      {
+        "tanya": "Kenapa kelengkeng dijuluki mata naga?",
+        "pilihan": [
+          "Bijinya mirip bola mata",
+          "Daunnya berbentuk naga",
+          "Batangnya bersisik"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Biji hitam di balik daging bening kelengkeng mirip bola mata."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "kelengkeng_pohon.jpg",
+      "daun": "kelengkeng_daun.jpg",
+      "bunga": "kelengkeng_bunga.jpg",
+      "buah": "kelengkeng_buah.jpg"
+    }
+  },
+  "kupu_kupu": {
+    "nama": "Kupu-kupu",
+    "nama_latin": "Bauhinia purpurea",
+    "nama_lain": "Daun kupu-kupu, suwoto (Jawa), purple orchid tree",
+    "deskripsi": "Pohon kecil yang daunnya terbelah di ujung sehingga mirip sayap kupu-kupu yang membentang. Bunganya ungu merah muda mirip anggrek.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Fabales",
+      "famili": "Fabaceae",
+      "genus": "Bauhinia"
+    },
+    "asal": "Daratan Asia (India, Myanmar, dan Cina); didatangkan ke Indonesia sebagai tanaman hias",
+    "habitat": "Daerah tropis yang cukup sinar matahari; banyak ditanam di taman kota dan halaman",
+    "tinggi": "Pohon kecil, hingga sekitar 10 m",
+    "tinggi_maks": 10,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "berlekuk_dua",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal hampir bulat, terbelah dalam di bagian ujung menjadi dua cuping",
+      "Bentuknya mirip sayap kupu-kupu yang sedang membentang",
+      "Tulang daun menjari dari pangkal daun",
+      "Panjang sekitar 10–20 cm"
+    ],
+    "ciri_pohon": "Pohon kecil hingga sedang dengan tajuk bulat dan rapat, tumbuh cepat.",
+    "bunga": "Bunga ungu hingga merah muda dengan 5 kelopak, harum, dan bentuknya mirip anggrek.",
+    "buah_biji": "Buah polong pipih memanjang 20–25 cm yang pecah saat kering. Isinya sekitar 10 biji pipih bulat berdiameter kira-kira 15 mm.",
+    "perkembangbiakan": [
+      "Generatif: dari biji di dalam polong",
+      "Vegetatif: stek batang"
+    ],
+    "manfaat": [
+      "Tanaman hias dan peneduh taman",
+      "Daun muda dan bunganya bisa dimakan sebagai sayur di beberapa negara",
+      "Dipakai sebagai obat tradisional untuk bengkak dan memar"
+    ],
+    "fakta_unik": "Di Filipina pohon ini disebut alibangbang, artinya kupu-kupu. Kerabatnya, Bauhinia × blakeana, menjadi lambang di bendera Hong Kong.",
+    "petunjuk": "Daunku terbelah di ujung sehingga mirip sepasang sayap yang membentang. Bungaku ungu seperti anggrek.",
+    "kuis": [
+      {
+        "tanya": "Kenapa pohon ini disebut kupu-kupu?",
+        "pilihan": [
+          "Daunnya mirip sayap kupu-kupu",
+          "Banyak kupu-kupu bertelur di sana",
+          "Bunganya bisa terbang"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Daunnya terbelah di ujung sehingga tampak seperti sepasang sayap kupu-kupu."
+      },
+      {
+        "tanya": "Seperti apa buah pohon kupu-kupu?",
+        "pilihan": [
+          "Polong pipih panjang",
+          "Buah bulat berdaging",
+          "Buah berduri"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Kupu-kupu termasuk suku polong-polongan. Buahnya polong pipih 20–25 cm berisi sekitar 10 biji."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "kupu_kupu_pohon.jpg",
+      "daun": "kupu_kupu_daun.jpg",
+      "bunga": "kupu_kupu_bunga.jpg",
+      "buah": "kupu_kupu_buah.jpg"
+    }
+  },
+  "matoa": {
+    "nama": "Matoa",
+    "nama_latin": "Pometia pinnata",
+    "nama_lain": "Lengkeng Papua, Pacific lychee",
+    "deskripsi": "Pohon buah khas Papua. Buahnya manis dengan rasa perpaduan rambutan, kelengkeng, dan durian.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Sapindales",
+      "famili": "Sapindaceae",
+      "genus": "Pometia"
+    },
+    "asal": "Papua, Indonesia; tersebar juga di kawasan Malesia hingga kepulauan Pasifik",
+    "habitat": "Hutan hujan tropis dataran rendah",
+    "tinggi": "Rata-rata 18 m, di hutan bisa sampai 50 m",
+    "tinggi_maks": 50,
+    "profil_daun": {
+      "jenis": "majemuk_menyirip",
+      "bentuk": "jorong",
+      "tepi": ""
+    },
+    "ciri_daun": [
+      "Daun majemuk menyirip dengan 4–12 pasang anak daun yang tersusun berseling",
+      "Anak daun jorong hingga bulat telur, berujung runcing",
+      "Daun muda berwarna merah cerah, lalu menjadi hijau tua saat dewasa",
+      "Daun tebal dengan permukaan licin mengkilap"
+    ],
+    "ciri_pohon": "Pohon besar dengan batang bulat berkayu berwarna cokelat tua. Diameter batang bisa sampai 1 m lebih.",
+    "bunga": "Bunga kecil-kecil tersusun dalam malai panjang di ujung ranting.",
+    "buah_biji": "Buah bulat seberat 35–45 gram, keras saat muda dan lunak saat masak. Daging buahnya kenyal, manis, dan menyelimuti satu biji besar. Ada dua jenis: matoa kelapa (daging kenyal) dan matoa papeda (daging lembek).",
+    "perkembangbiakan": [
+      "Generatif: dari biji. Cara tradisional masyarakat Papua; pohon mulai berbuah umur 4–5 tahun",
+      "Vegetatif: cangkok, membuat pohon lebih cepat berbuah",
+      "Vegetatif: stek pucuk dan stek batang"
+    ],
+    "manfaat": [
+      "Buahnya dimakan segar",
+      "Kayunya untuk bahan bangunan",
+      "Pohon peneduh dan penghijauan"
+    ],
+    "fakta_unik": "Daun muda matoa berwarna merah cerah, sehingga pohon yang sedang bertunas tampak seperti berbunga merah.",
+    "petunjuk": "Aku buah khas Papua. Daun mudaku berwarna merah cerah sebelum berubah hijau tua.",
+    "kuis": [
+      {
+        "tanya": "Matoa adalah buah khas dari daerah mana?",
+        "pilihan": [
+          "Papua",
+          "Aceh",
+          "Bali"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Matoa adalah tanaman asli Papua dan menjadi identitas flora Papua."
+      },
+      {
+        "tanya": "Apa warna daun matoa saat masih muda?",
+        "pilihan": [
+          "Merah cerah",
+          "Biru",
+          "Putih"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Daun muda matoa merah cerah, lalu berubah menjadi hijau tua saat dewasa."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "matoa_pohon.jpg",
+      "daun": "matoa_daun.jpg",
+      "bunga": "matoa_bunga.jpg",
+      "buah": "matoa_buah.jpg"
+    }
+  },
+  "melati_tempel": {
+    "nama": "Melati Tempel",
+    "nama_latin": "Wrightia antidysenterica",
+    "nama_lain": "Snowflake, arctic snow",
+    "deskripsi": "Perdu hias berdaun hijau mengkilap dengan bunga putih berbentuk bintang yang mekar hampir sepanjang tahun.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Gentianales",
+      "famili": "Apocynaceae",
+      "genus": "Wrightia"
+    },
+    "asal": "Sri Lanka",
+    "habitat": "Daerah tropis lembap; di Indonesia ditanam di taman, pagar, dan pot",
+    "tinggi": "Perdu sekitar 1–2 m",
+    "tinggi_maks": 2,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "jorong",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal kecil, panjang sekitar 2,5–6 cm",
+      "Bentuk bulat telur hingga jorong",
+      "Tersusun berhadapan, hijau mengkilap, dan selalu hijau"
+    ],
+    "ciri_pohon": "Perdu kecil yang rimbun dan rapat, mudah dibentuk sehingga sering dijadikan pagar hidup atau bonsai.",
+    "bunga": "Bunga putih harum dengan 5 kelopak berbentuk bintang, lebar sekitar 2,5 cm. Dari jauh tampak seperti butiran salju.",
+    "buah_biji": "Buah berupa polong ramping (folikel) yang pecah saat kering.",
+    "perkembangbiakan": [
+      "Vegetatif: stek batang dan cangkok, cara yang paling sering dipakai",
+      "Generatif: dari biji, lebih jarang"
+    ],
+    "manfaat": [
+      "Tanaman hias dan pagar hidup",
+      "Dipakai dalam pengobatan tradisional Ayurveda di Asia Selatan"
+    ],
+    "fakta_unik": "Nama antidysenterica berasal dari bahasa Latin yang berarti 'melawan disentri', karena dulu dipakai sebagai obat diare.",
+    "petunjuk": "Aku perdu kecil yang rimbun. Bungaku putih harum berbentuk bintang, dari jauh seperti butiran salju.",
+    "kuis": [
+      {
+        "tanya": "Seperti apa bunga melati tempel?",
+        "pilihan": [
+          "Putih, berbentuk bintang, harum",
+          "Merah besar seperti terompet",
+          "Kuning bergerombol"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Bunganya putih dengan 5 kelopak berbentuk bintang, sehingga dijuluki snowflake."
+      },
+      {
+        "tanya": "Melati tempel berasal dari negara mana?",
+        "pilihan": [
+          "Sri Lanka",
+          "Brasil",
+          "Jepang"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Melati tempel adalah tanaman asli Sri Lanka yang kini ditanam di banyak negara tropis."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "melati_tempel_pohon.jpg",
+      "daun": "melati_tempel_daun.jpg",
+      "bunga": "melati_tempel_bunga.jpg",
+      "buah": "melati_tempel_buah.jpg"
+    }
+  },
+  "melinjo": {
+    "nama": "Melinjo",
+    "nama_latin": "Gnetum gnemon",
+    "nama_lain": "Belinjo, gnetum",
+    "deskripsi": "Pohon yang biji, daun muda, dan bunganya sering dimasak, misalnya untuk sayur asem dan emping. Melinjo termasuk tumbuhan berbiji terbuka.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Gnetophyta",
+      "kelas": "Gnetopsida",
+      "ordo": "Gnetales",
+      "famili": "Gnetaceae",
+      "genus": "Gnetum"
+    },
+    "asal": "Assam (India) ke selatan melalui Semenanjung Malaya, Kepulauan Indonesia, dan Filipina hingga Pasifik barat",
+    "habitat": "Hutan tropis lembap dan pekarangan; selalu hijau sepanjang tahun",
+    "tinggi": "Umumnya 5–15 m",
+    "tinggi_maks": 15,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "jorong",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal tersusun berhadapan",
+      "Bentuk jorong dengan ujung meruncing, tepi rata",
+      "Tulang daun menyirip seperti daun tumbuhan berbunga, padahal melinjo berbiji terbuka"
+    ],
+    "ciri_pohon": "Batang lurus dengan cabang yang tumbuh melingkar di beberapa tingkat. Ada pohon jantan dan pohon betina yang terpisah.",
+    "bunga": "Melinjo tidak punya bunga sejati, melainkan strobilus (seperti runjung kecil). Strobilus jantan sering dimasak sebagai sayur.",
+    "buah_biji": "Yang disebut 'buah melinjo' sebenarnya biji terbuka yang terbungkus kulit berdaging. Warnanya kuning, lalu jingga, ungu, atau merah muda saat masak.",
+    "perkembangbiakan": [
+      "Generatif: dari biji, tetapi lama berkecambah",
+      "Vegetatif: cangkok atau sambung pucuk dari pohon betina, supaya bibitnya pasti bisa menghasilkan biji"
+    ],
+    "manfaat": [
+      "Bijinya diolah menjadi emping",
+      "Daun muda, strobilus, dan bijinya untuk sayur asem",
+      "Kulit kayunya berserat kuat untuk tali"
+    ],
+    "fakta_unik": "Di Indonesia melinjo bisa dipanen tiga kali setahun: Maret–April, Juni–Juli, dan September–Oktober.",
+    "petunjuk": "Aku tumbuhan berbiji terbuka. Bijiku diolah menjadi emping dan dimasak untuk sayur asem.",
+    "kuis": [
+      {
+        "tanya": "Melinjo termasuk kelompok tumbuhan apa?",
+        "pilihan": [
+          "Berbiji terbuka (Gymnospermae)",
+          "Paku-pakuan",
+          "Lumut"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Melinjo termasuk Gymnospermae: bijinya tidak terbungkus daging buah sejati."
+      },
+      {
+        "tanya": "Makanan apa yang dibuat dari biji melinjo?",
+        "pilihan": [
+          "Emping",
+          "Tempe",
+          "Kerupuk udang"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Biji melinjo dipipihkan lalu dikeringkan dan digoreng menjadi emping."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "melinjo_pohon.jpg",
+      "daun": "melinjo_daun.jpg",
+      "bunga": "melinjo_bunga.jpg",
+      "buah": "melinjo_buah.jpg"
+    }
+  },
+  "nangka": {
+    "nama": "Nangka",
+    "nama_latin": "Artocarpus heterophyllus",
+    "nama_lain": "Jackfruit",
+    "deskripsi": "Pohon penghasil buah terbesar di dunia yang tumbuh di pohon. Buahnya muncul langsung dari batang dan cabang besar.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Rosales",
+      "famili": "Moraceae",
+      "genus": "Artocarpus"
+    },
+    "asal": "Hutan hujan Ghats Barat, India selatan",
+    "habitat": "Dataran rendah tropis; kini ditanam luas di Asia Selatan dan Asia Tenggara",
+    "tinggi": "Sekitar 9–21 m",
+    "tinggi_maks": 21,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "bulat_telur_terbalik",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal, tebal seperti kulit, hijau tua mengkilap di atas",
+      "Bentuk jorong hingga bulat telur terbalik, panjang 8–15 cm",
+      "Pada pohon muda daunnya sering bercuping (berlekuk); dari sinilah nama heterophyllus, 'berdaun beragam'",
+      "Mengeluarkan getah putih lengket bila dipetik"
+    ],
+    "ciri_pohon": "Batang pendek dan kokoh dengan tajuk lebat. Semua bagian pohon mengandung getah putih.",
+    "bunga": "Bunga jantan dan betina terpisah pada pohon yang sama. Bunga betina tumbuh di batang dan cabang besar, sedangkan bunga jantan lebih kecil.",
+    "buah_biji": "Buah majemuk dari ratusan hingga ribuan bunga, beratnya bisa sampai 55 kg. Setiap daging buah membungkus satu biji besar yang bisa direbus dan dimakan.",
+    "perkembangbiakan": [
+      "Generatif: dari biji",
+      "Vegetatif: okulasi, sambung, atau cangkok supaya sifat buahnya sama dengan induk"
+    ],
+    "manfaat": [
+      "Buah masak dimakan segar, buah muda (gori) dimasak gudeg",
+      "Kayunya kuat dan tahan rayap",
+      "Bijinya bisa direbus sebagai camilan"
+    ],
+    "fakta_unik": "Satu pohon nangka dewasa bisa menghasilkan sekitar 200 buah per tahun, dan pohon tua bisa sampai 500 buah.",
+    "petunjuk": "Buahku tumbuh langsung dari batang dan menjadi buah pohon terbesar di dunia. Daunku mengeluarkan getah putih saat dipetik.",
+    "kuis": [
+      {
+        "tanya": "Dari bagian mana buah nangka tumbuh?",
+        "pilihan": [
+          "Langsung dari batang dan cabang besar",
+          "Dari ujung ranting kecil",
+          "Dari akar di dalam tanah"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Nangka berbuah di batang dan cabang besar (kauliflori), sehingga kuat menahan buah yang berat."
+      },
+      {
+        "tanya": "Apa yang keluar saat daun atau buah nangka dipetik?",
+        "pilihan": [
+          "Getah putih lengket",
+          "Air bening",
+          "Serbuk kuning"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Semua bagian pohon nangka mengandung getah putih yang lengket."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "nangka_pohon.jpg",
+      "daun": "nangka_daun.jpg",
+      "bunga": "nangka_bunga.jpg",
+      "buah": "nangka_buah.jpg"
+    }
+  },
+  "pisang": {
+    "nama": "Pisang",
+    "nama_latin": "Musa × paradisiaca",
+    "nama_lain": "Banana",
+    "deskripsi": "Tanaman buah yang sebenarnya bukan pohon, melainkan terna raksasa. Yang terlihat seperti batang adalah gulungan pelepah daun.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Liliopsida",
+      "ordo": "Zingiberales",
+      "famili": "Musaceae",
+      "genus": "Musa"
+    },
+    "asal": "Asia Tenggara hingga Papua Nugini, tempat pisang pertama kali dibudidayakan",
+    "habitat": "Daerah tropis lembap dengan tanah subur dan banyak air",
+    "tinggi": "Sekitar 2–6 m",
+    "tinggi_maks": 6,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "memanjang",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal sangat besar, berbentuk memanjang dengan ujung tumpul",
+      "Ibu tulang daun besar di tengah, dengan tulang daun samping sejajar menyamping",
+      "Helai daun mudah sobek mengikuti tulang daunnya saat tertiup angin"
+    ],
+    "ciri_pohon": "Batang aslinya berupa bonggol di dalam tanah. Yang tegak di atas tanah adalah batang semu dari pelepah-pelepah daun yang saling membungkus.",
+    "bunga": "Bunga keluar dari ujung batang semu sebagai jantung pisang. Bunga betina di bagian atas menjadi sisir-sisir buah.",
+    "buah_biji": "Pisang budidaya umumnya triploid dan steril, sehingga buahnya terbentuk tanpa pembuahan (partenokarpi) dan tidak berbiji. Pisang liar seperti pisang batu masih punya biji keras.",
+    "perkembangbiakan": [
+      "Vegetatif: anakan (tunas) yang tumbuh dari bonggol, cara yang paling umum",
+      "Vegetatif: belahan bonggol yang punya mata tunas",
+      "Kultur jaringan untuk menghasilkan bibit seragam dalam jumlah banyak"
+    ],
+    "manfaat": [
+      "Buahnya dimakan segar atau diolah",
+      "Daunnya untuk pembungkus makanan",
+      "Jantung pisang dimasak sebagai sayur"
+    ],
+    "fakta_unik": "Setiap batang semu pisang hanya berbuah sekali lalu mati. Generasi berikutnya tumbuh dari anakan di sekitarnya.",
+    "petunjuk": "Batangku sebenarnya gulungan pelepah daun. Daunku sangat lebar dan mudah sobek terkena angin.",
+    "kuis": [
+      {
+        "tanya": "Bagian pisang yang tegak seperti batang sebenarnya adalah…",
+        "pilihan": [
+          "Gulungan pelepah daun (batang semu)",
+          "Akar napas",
+          "Batang kayu keras"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Batang pisang adalah batang semu dari pelepah daun. Batang aslinya berupa bonggol di dalam tanah."
+      },
+      {
+        "tanya": "Kenapa pisang di pasar tidak berbiji?",
+        "pilihan": [
+          "Pisang budidaya steril dan berbuah tanpa pembuahan",
+          "Bijinya dibuang petani",
+          "Bijinya larut saat matang"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Pisang budidaya umumnya triploid dan steril. Buahnya terbentuk secara partenokarpi tanpa biji."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "pisang_pohon.jpg",
+      "daun": "pisang_daun.jpg",
+      "bunga": "pisang_bunga.jpg",
+      "buah": "pisang_buah.jpg"
+    }
+  },
+  "sawo": {
+    "nama": "Sawo",
+    "nama_latin": "Manilkara zapota",
+    "nama_lain": "Sawo manila, sawo londo, ciku",
+    "deskripsi": "Pohon buah selalu hijau dengan buah cokelat bersisik halus yang manis. Getahnya adalah bahan asli permen karet.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Ericales",
+      "famili": "Sapotaceae",
+      "genus": "Manilkara"
+    },
+    "asal": "Meksiko selatan dan Amerika Tengah",
+    "habitat": "Hutan hujan dataran rendah; tahan di berbagai iklim tropis",
+    "tinggi": "9–15 m jika dibudidayakan, di hutan bisa lebih dari 30 m",
+    "tinggi_maks": 15,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "jorong",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal mengumpul secara spiral di ujung ranting",
+      "Bentuk jorong, runcing di kedua ujung, panjang 7,5–15 cm",
+      "Tebal seperti kulit, hijau tua mengkilap; daun muda kemerahan",
+      "Tulang daun samping membentuk sudut lebar dengan ibu tulang daun"
+    ],
+    "ciri_pohon": "Pohon kokoh dan tahan angin. Batang dan ranting yang terluka mengeluarkan getah putih (chicle).",
+    "bunga": "Bunga kecil krem berbentuk lonceng, harum, muncul di ketiak daun dekat ujung ranting hampir sepanjang tahun.",
+    "buah_biji": "Buah bulat hingga lonjong dengan kulit cokelat bersisik halus. Daging buahnya manis, dengan beberapa biji hitam pipih mengkilap.",
+    "perkembangbiakan": [
+      "Generatif: dari biji",
+      "Vegetatif: cangkok dan sambung/okulasi untuk mendapatkan buah yang sama dengan induk"
+    ],
+    "manfaat": [
+      "Buahnya dimakan segar",
+      "Getahnya (chicle) bahan asli permen karet",
+      "Pohon peneduh"
+    ],
+    "fakta_unik": "Suku Maya sudah mengunyah getah sawo yang dikeringkan ratusan tahun lalu, cikal bakal permen karet modern.",
+    "petunjuk": "Daunku mengumpul di ujung ranting. Buahku cokelat bersisik halus, dan getahku dulu dipakai sebagai bahan permen karet.",
+    "kuis": [
+      {
+        "tanya": "Getah sawo (chicle) dulu dipakai sebagai bahan apa?",
+        "pilihan": [
+          "Permen karet",
+          "Lem kertas",
+          "Cat tembok"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Chicle dari getah sawo adalah bahan dasar asli permen karet."
+      },
+      {
+        "tanya": "Bagaimana susunan daun sawo di ranting?",
+        "pilihan": [
+          "Mengumpul spiral di ujung ranting",
+          "Berhadapan sepanjang ranting",
+          "Menjari dari satu titik"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Daun sawo tersusun spiral dan mengumpul di ujung ranting."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "sawo_pohon.jpg",
+      "daun": "sawo_daun.jpg",
+      "bunga": "sawo_bunga.jpg",
+      "buah": "sawo_buah.jpg"
+    }
+  },
+  "sirsak": {
+    "nama": "Sirsak",
+    "nama_latin": "Annona muricata",
+    "nama_lain": "Nangka belanda, soursop",
+    "deskripsi": "Pohon buah kecil dengan buah hijau besar berduri lunak, berdaging putih, dan rasanya manis asam.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Magnoliales",
+      "famili": "Annonaceae",
+      "genus": "Annona"
+    },
+    "asal": "Amerika tropis (Karibia, Amerika Tengah, dan Amerika Selatan)",
+    "habitat": "Dataran rendah tropis yang hangat dan lembap",
+    "tinggi": "Sekitar 5–10 m",
+    "tinggi_maks": 10,
+    "profil_daun": {
+      "jenis": "tunggal",
+      "bentuk": "bulat_telur_terbalik",
+      "tepi": "rata"
+    },
+    "ciri_daun": [
+      "Daun tunggal tersusun berselang-seling",
+      "Bentuk lonjong hingga bulat telur terbalik dengan ujung meruncing",
+      "Permukaan atas hijau tua mengkilap, bawah lebih pucat",
+      "Beraroma khas saat diremas"
+    ],
+    "ciri_pohon": "Pohon kecil yang selalu hijau dengan cabang rendah dan tajuk tidak terlalu lebar.",
+    "bunga": "Bunga kuning kehijauan dengan kelopak tebal berdaging, tumbuh di ranting dan cabang.",
+    "buah_biji": "Buah besar berbentuk lonjong tidak beraturan dengan kulit hijau berduri lunak. Daging buahnya putih dan berserat, berisi banyak biji hitam. Biji sirsak tidak untuk dimakan.",
+    "perkembangbiakan": [
+      "Generatif: dari biji, mudah berkecambah",
+      "Vegetatif: sambung pucuk dan okulasi"
+    ],
+    "manfaat": [
+      "Buahnya dimakan segar atau dibuat jus dan es krim",
+      "Pohon buah pekarangan"
+    ],
+    "fakta_unik": "Duri pada kulit buah sirsak lunak dan tidak melukai tangan. Nama lainnya di Indonesia adalah nangka belanda.",
+    "petunjuk": "Buahku hijau besar dengan duri lunak, dagingnya putih berserat dan rasanya manis asam.",
+    "kuis": [
+      {
+        "tanya": "Seperti apa duri pada kulit buah sirsak?",
+        "pilihan": [
+          "Lunak, tidak melukai",
+          "Keras dan tajam seperti durian",
+          "Tidak berduri sama sekali"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Kulit sirsak memang berduri, tetapi durinya lunak dan tidak melukai."
+      },
+      {
+        "tanya": "Sirsak berasal dari wilayah mana?",
+        "pilihan": [
+          "Amerika tropis",
+          "Eropa",
+          "Australia"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Sirsak berasal dari Karibia, Amerika Tengah, dan Amerika Selatan."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "sirsak_pohon.jpg",
+      "daun": "sirsak_daun.jpg",
+      "bunga": "sirsak_bunga.jpg",
+      "buah": "sirsak_buah.jpg"
+    }
+  },
+  "tabebuya_ungu": {
+    "nama": "Tabebuya Ungu",
+    "nama_latin": "Handroanthus impetiginosus",
+    "nama_lain": "Pink lapacho, ipê ungu",
+    "deskripsi": "Pohon hias yang saat musim kemarau berbunga ungu merah muda serempak, sehingga tampak mirip sakura. Di Surabaya jumlahnya masih sedikit.",
+    "klasifikasi": {
+      "kingdom": "Plantae",
+      "divisi": "Magnoliophyta",
+      "kelas": "Magnoliopsida",
+      "ordo": "Lamiales",
+      "famili": "Bignoniaceae",
+      "genus": "Handroanthus"
+    },
+    "asal": "Amerika Tengah dan Amerika Selatan",
+    "habitat": "Daerah tropis dengan musim kemarau; tahan panas sehingga cocok untuk kota seperti Surabaya",
+    "tinggi": "Sebagai pohon kota umumnya 6–12 m",
+    "tinggi_maks": 12,
+    "profil_daun": {
+      "jenis": "majemuk_menjari",
+      "bentuk": "jorong",
+      "tepi": ""
+    },
+    "ciri_daun": [
+      "Daun majemuk menjari: beberapa anak daun (umumnya 5) keluar dari satu titik di ujung tangkai",
+      "Anak daun jorong dengan ujung meruncing",
+      "Daun gugur menjelang musim berbunga"
+    ],
+    "ciri_pohon": "Pohon sedang dengan tajuk tidak terlalu rimbun. Saat kemarau daunnya gugur dan pohon dipenuhi bunga.",
+    "bunga": "Bunga berbentuk terompet berwarna ungu hingga merah muda, tumbuh bergerombol di ujung ranting.",
+    "buah_biji": "Buah berupa polong panjang seperti kapsul yang pecah saat kering. Isinya banyak biji pipih bersayap tipis yang terbang terbawa angin.",
+    "perkembangbiakan": [
+      "Generatif: dari biji bersayap yang disebarkan angin",
+      "Vegetatif: cangkok dan stek untuk mempercepat berbunga"
+    ],
+    "manfaat": [
+      "Tanaman hias dan penghijauan kota",
+      "Menarik lebah dan serangga penyerbuk saat berbunga"
+    ],
+    "fakta_unik": "Pemkot Surabaya sudah menanam lebih dari 16.000 pohon tabebuya sejak 2010, tetapi yang berbunga ungu hanya sekitar 100 pohon.",
+    "petunjuk": "Daunku terdiri dari beberapa anak daun yang keluar dari satu titik. Saat kemarau aku berbunga ungu serempak seperti sakura.",
+    "kuis": [
+      {
+        "tanya": "Bagaimana biji tabebuya menyebar?",
+        "pilihan": [
+          "Terbang terbawa angin karena bersayap",
+          "Dimakan ikan",
+          "Menempel di bulu hewan"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Biji tabebuya pipih dan bersayap tipis, sehingga mudah terbang terbawa angin."
+      },
+      {
+        "tanya": "Kapan tabebuya biasanya berbunga lebat?",
+        "pilihan": [
+          "Musim kemarau",
+          "Puncak musim hujan",
+          "Hanya malam hari"
+        ],
+        "jawaban": 0,
+        "penjelasan": "Tabebuya berbunga serempak saat kemarau, ketika daunnya banyak yang gugur."
+      }
+    ],
+    "lokasi": "Lab Merdeka UNESA, belakang Rektorat",
+    "galeri": {
+      "pohon": "tabebuya_ungu_pohon.jpg",
+      "daun": "tabebuya_ungu_daun.jpg",
+      "bunga": "tabebuya_ungu_bunga.jpg",
+      "buah": "tabebuya_ungu_buah.jpg"
+    }
+  }
+}

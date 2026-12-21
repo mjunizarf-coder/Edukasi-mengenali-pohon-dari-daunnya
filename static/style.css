@@ -1,0 +1,901 @@
+/* =========================================================
+   Tema: label herbarium
+   Kartu pohon dibuat seperti label spesimen tumbuhan di
+   herbarium, kamera dibuat seperti jendela pengamatan.
+   ========================================================= */
+
+:root {
+  --kertas: #edf1e8;        /* latar halaman, hijau pucat */
+  --label: #fbfcf8;         /* kertas label */
+  --tinta: #1d3326;         /* teks utama, hijau hutan tua */
+  --klorofil: #2f7a3d;      /* tombol dan status aktif */
+  --tabebuya: #f0b92b;      /* aksen kuning bunga tabebuya */
+  --kayu: #6b5844;          /* teks keterangan */
+  --garis: rgba(29, 51, 38, 0.18);
+  --galat: #a33a26;
+
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+main, .kepala, .kaki {
+  width: min(1180px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tabebuya);
+  outline-offset: 3px;
+}
+
+/* ---------- Kepala halaman ---------- */
+.kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem 0 1.5rem;
+}
+
+.merek { display: flex; align-items: center; gap: 0.9rem; }
+
+.ikon-daun {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: var(--klorofil);
+  stroke: var(--label);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.ikon-daun path:first-child { stroke: none; }
+
+.kepala h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+
+.lokasi { margin: 0.15rem 0 0; color: var(--kayu); }
+
+.menu { display: flex; gap: 1.25rem; }
+.menu a {
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+.menu a:hover { border-bottom-color: var(--tabebuya); }
+
+/* ---------- Kamera dan kartu ---------- */
+.pengamatan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.layar {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--tinta);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.layar img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.layar.menyala img { display: block; }
+.layar.menyala .layar-kosong { display: none; }
+
+.layar-kosong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  color: rgba(251, 252, 248, 0.7);
+}
+.layar-kosong svg {
+  width: 6.5rem;
+  fill: none;
+  stroke: rgba(240, 185, 43, 0.55);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.layar-kosong p { margin: 0; }
+
+/* Siku pembidik di keempat sudut layar */
+.sudut {
+  position: absolute;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0 solid var(--tabebuya);
+  pointer-events: none;
+}
+.sudut-1 { top: 14px; left: 14px; border-top-width: 3px; border-left-width: 3px; }
+.sudut-2 { top: 14px; right: 14px; border-top-width: 3px; border-right-width: 3px; }
+.sudut-3 { bottom: 14px; left: 14px; border-bottom-width: 3px; border-left-width: 3px; }
+.sudut-4 { bottom: 14px; right: 14px; border-bottom-width: 3px; border-right-width: 3px; }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+.titik {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--kayu);
+  flex: none;
+}
+.status[data-keadaan="mencari"] .titik { background: var(--tabebuya); }
+.status[data-keadaan="terdeteksi"] .titik { background: var(--klorofil); }
+.status[data-keadaan="galat"] { color: var(--galat); }
+.status[data-keadaan="galat"] .titik { background: var(--galat); }
+
+.tombol-grup { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+.tombol {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  border: 2px solid var(--klorofil);
+  cursor: pointer;
+}
+.tombol.utama { background: var(--klorofil); color: var(--label); }
+.tombol.utama:hover { background: var(--tinta); border-color: var(--tinta); }
+.tombol.kedua { background: transparent; color: var(--klorofil); }
+.tombol.kedua:hover { background: var(--label); }
+
+.petunjuk { color: var(--kayu); margin: 0.9rem 0 0; max-width: 60ch; }
+
+.saklar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  cursor: pointer;
+}
+.saklar input { width: 1.15rem; height: 1.15rem; accent-color: var(--klorofil); margin: 0; }
+
+/* Pilihan "Saat daun dikenali" */
+.mode {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.mode legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; }
+.mode label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mode label:hover { border-color: var(--klorofil); }
+.mode label:has(input:checked) { background: var(--label); border-color: var(--tinta); }
+.mode input { accent-color: var(--klorofil); margin: 0; }
+.mode label:has(input:focus-visible) { outline: 2px solid var(--klorofil); outline-offset: 2px; }
+
+/* Tombol berbentuk tautan */
+.tombol-teks {
+  font: inherit;
+  color: var(--kayu);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tombol-teks:hover { color: var(--tinta); }
+
+.deskripsi { margin: 0.8rem 0 0; }
+
+/* ---------- Label herbarium ---------- */
+.label {
+  position: relative;
+  background: var(--label);
+  border: 1.5px solid var(--tinta);
+  outline: 1px solid var(--garis);
+  outline-offset: -9px;
+  border-radius: 2px;
+  padding: 2rem 1.9rem;
+}
+
+.label-kosong h2 { font-size: 1.45rem; margin-bottom: 0.6rem; }
+.label-kosong p { color: var(--kayu); margin: 0; max-width: 42ch; }
+
+/* Gambar bagian-bagian daun */
+.anatomi { margin: 1.75rem 0 0; }
+.anatomi svg { width: 100%; height: auto; display: block; }
+.anatomi .helai { fill: rgba(47, 122, 61, 0.14); stroke: var(--klorofil); stroke-width: 2; }
+.anatomi .tulang { fill: none; stroke: var(--klorofil); stroke-width: 1.6; stroke-linecap: round; }
+.anatomi .penunjuk { fill: none; stroke: var(--kayu); stroke-width: 1; stroke-dasharray: 3 3; }
+.anatomi text { font-family: var(--sans); font-size: 13px; fill: var(--tinta); text-anchor: middle; }
+.anatomi figcaption {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--garis);
+  color: var(--kayu);
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 1.25rem;
+}
+
+.nama-latin {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  margin: 0 5.5rem 0.3rem 0;   /* ruang untuk cap di kanan */
+}
+.nama { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; }
+.famili { margin: 0.15rem 0 0; color: var(--kayu); }
+.nama-lain { margin: 0.1rem 0 0; color: var(--kayu); font-size: 0.95rem; }
+
+/* Galeri foto di kartu: pohon, daun, bunga, buah */
+.galeri { margin: 0 0 1.25rem; }
+.galeri-bingkai {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #dfe8d8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.galeri-bingkai img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeri-kosong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  text-align: center;
+}
+.galeri-ikon { width: 6rem; height: 6rem; color: var(--klorofil); }
+.galeri-ikon.tinggi { width: 4.5rem; height: 6.75rem; }
+.galeri-kosong p { margin: 0; max-width: 34ch; font-size: 0.88rem; color: var(--kayu); }
+.galeri-pilih { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.galeri-pilih button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--tinta);
+  background: transparent;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  cursor: pointer;
+}
+.galeri-pilih button:hover { border-color: var(--klorofil); }
+.galeri-pilih button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--label); }
+
+.ringkas {
+  margin: 0;
+  padding: 0 0 0.9rem;
+  border-bottom: 1px solid var(--garis);
+  display: grid;
+  gap: 0.35rem;
+}
+.ringkas div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; }
+.ringkas dt { color: var(--kayu); }
+.ringkas dd { margin: 0; }
+
+.bagian { margin-top: 1.25rem; }
+.bagian h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+.bagian p { margin: 0; }
+.bagian ul { margin: 0; padding-left: 1.15rem; }
+.bagian li + li { margin-top: 0.2rem; }
+.bagian li::marker { color: var(--klorofil); }
+
+.fakta-unik {
+  border-left: 4px solid var(--tabebuya);
+  padding: 0.2rem 0 0.2rem 0.9rem;
+}
+
+.catatan {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--kertas);
+  border-radius: 4px;
+}
+
+/* ---------- Tab di kartu pohon ---------- */
+.tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--garis);
+}
+.tab button {
+  font: inherit;
+  color: var(--kayu);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.45rem 0 0.5rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+.tab button:hover { color: var(--tinta); }
+.tab button[aria-selected="true"] {
+  color: var(--tinta);
+  font-weight: 700;
+  border-bottom-color: var(--klorofil);
+}
+.panel { padding-top: 1.1rem; }
+.panel > .bagian:first-child { margin-top: 0; }
+
+/* Profil daun: semua pilihan tampil, yang cocok disorot */
+.profil-baris + .profil-baris { margin-top: 1.1rem; }
+.profil-baris h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
+.pilihan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.pilihan li {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.2rem 0.4rem;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  color: var(--kayu);
+  opacity: 0.5;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+.pilihan li.cocok {
+  opacity: 1;
+  color: var(--klorofil);
+  background: var(--kertas);
+  border-color: var(--klorofil);
+  font-weight: 700;
+}
+.pilihan li span { color: var(--tinta); overflow-wrap: anywhere; }
+.pilihan .ikon { width: 2.6rem; height: 2.6rem; }
+.keterangan { margin: 0.45rem 0 0; font-size: 0.95rem; }
+
+/* Perbandingan tinggi pohon dan orang */
+.skala { margin: 1.1rem 0 0; }
+.skala-area {
+  position: relative;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.6rem;
+  padding-left: 2.5rem;
+  border-bottom: 2px solid var(--tinta);
+  background-image: linear-gradient(to top, var(--garis) 1px, transparent 1px);
+  background-position: left bottom;
+}
+.skala-pohon { height: 100%; width: auto; color: var(--klorofil); }
+.skala-orang { position: relative; min-height: 6px; color: var(--kayu); }
+.skala-orang svg { display: block; height: 100%; width: auto; }
+.skala-orang span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+.skala-atas, .skala-bawah {
+  position: absolute;
+  left: 0;
+  font-size: 0.82rem;
+  color: var(--kayu);
+}
+.skala-atas { top: -0.3rem; }
+.skala-bawah { bottom: 0.1rem; }
+.skala figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--kayu); }
+
+/* Tangga klasifikasi */
+.pengantar { margin: 0 0 0.9rem; color: var(--kayu); font-size: 0.95rem; }
+.tangga { list-style: none; margin: 0; padding: 0; }
+.tangga li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-left: calc(var(--urutan, 0) * 0.85rem);
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--klorofil);
+  background: var(--kertas);
+}
+.tangga li + li { margin-top: 0.3rem; }
+.tangga li:last-child { border-left-color: var(--tabebuya); background: #fbf1d3; }
+.tingkat { color: var(--kayu); }
+.tingkat small { font-size: 0.82rem; }
+.takson { font-weight: 700; text-align: right; }
+.takson.miring { font-family: var(--serif); font-style: italic; font-weight: 600; }
+
+/* Cap tingkat keyakinan, seperti stempel di label spesimen */
+.cap {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: var(--tabebuya);
+  border: 3px double var(--tinta);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform: rotate(-8deg);
+  line-height: 1.05;
+}
+.cap strong { font-family: var(--serif); font-size: 1.45rem; }
+.cap span { font-size: 0.85rem; }
+/* Cap menempel di pojok galeri foto */
+#labelIsi .cap { top: 2.2rem; right: 2.2rem; z-index: 2; }
+#labelIsi .nama-latin { margin-right: 0; }
+
+/* Satu-satunya animasi: kartu "dicap" saat pohon baru dikenali */
+.label.baru .cap { animation: dicap 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.label.baru #labelIsi { animation: muncul 0.35s ease-out; }
+
+@keyframes dicap {
+  from { transform: rotate(-30deg) scale(1.6); opacity: 0; }
+  to   { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+@keyframes muncul {
+  from { opacity: 0.2; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Bagian di bawah kamera ---------- */
+.koleksi, .istilah, .cara-kerja { margin-top: 4.5rem; }
+.koleksi h2, .istilah h2, .cara-kerja h2 { font-size: 1.75rem; }
+.sub { color: var(--kayu); margin: 0.35rem 0 1.25rem; max-width: 70ch; }
+
+/* Koleksi */
+.saring { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.saring button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--tinta);
+  background: transparent;
+  border: 1.5px solid var(--garis);
+  border-radius: 999px;
+  padding: 0.3rem 0.95rem;
+  cursor: pointer;
+}
+.saring button:hover { border-color: var(--klorofil); }
+.saring button[aria-pressed="true"] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--label);
+}
+
+.daftar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.tag {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--klorofil);
+  border-radius: 2px;
+  padding: 0.8rem 1rem 0.8rem 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.tag:hover { background: var(--label); }
+.tag[aria-pressed="true"] {
+  background: var(--label);
+  border-color: var(--tinta);
+  border-left-color: var(--tabebuya);
+}
+.tag-ikon { width: 2.6rem; height: 2.6rem; flex: none; color: var(--klorofil); }
+.tag-teks { display: grid; gap: 0.1rem; }
+.tag-nama { font-weight: 700; }
+.tag-latin { font-family: var(--serif); }
+.tag-famili { color: var(--kayu); font-size: 0.92rem; }
+.tag-bintang { color: #b5850b; letter-spacing: 0.08em; font-size: 0.95rem; }
+.tag.ditemukan .tag-ikon { color: var(--tinta); }
+
+/* Album jelajah: berapa pohon sudah ditemukan */
+.album {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1.25rem;
+  max-width: 720px;
+}
+.album-teks { margin: 0; }
+.album-teks strong { font-family: var(--serif); font-size: 1.2rem; }
+.album-batang {
+  grid-column: 1;
+  height: 10px;
+  background: var(--label);
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.album-batang span { display: block; height: 100%; width: 0; background: var(--klorofil); transition: width 0.4s ease; }
+.album .tombol-teks { grid-column: 2; grid-row: 1 / span 2; font-size: 0.92rem; }
+
+/* Kamus istilah daun */
+.kamus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.kamus-kelompok h3 {
+  font-size: 1.15rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 2px solid var(--klorofil);
+}
+.kamus-kelompok ul { list-style: none; margin: 0; padding: 0; }
+.kamus-kelompok li {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--garis);
+}
+.kamus-kelompok .ikon { width: 3.2rem; height: 3.2rem; flex: none; color: var(--klorofil); }
+.kamus-kelompok p { margin: 0.1rem 0 0; color: var(--kayu); font-size: 0.95rem; }
+
+/* Cara kerja: alur dari kamera sampai kartu pohon */
+.alur {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  counter-reset: alur;
+}
+.alur li { position: relative; counter-increment: alur; }
+.alur .ikon {
+  width: 3.4rem;
+  height: 3.4rem;
+  color: var(--tinta);
+  background: var(--tabebuya);
+  border-radius: 50%;
+  padding: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+.alur strong { display: block; }
+.alur strong::before { content: counter(alur) ". "; color: var(--klorofil); }
+.alur p { margin: 0.25rem 0 0; color: var(--kayu); font-size: 0.95rem; }
+/* garis penghubung antar langkah */
+.alur li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.7rem;
+  left: 4.1rem;
+  right: -0.9rem;
+  border-top: 2px dashed var(--garis);
+}
+
+/* ---------- Sorotan: foto pohon + keterangan ---------- */
+.sorotan {
+  width: min(980px, 100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1.5px solid var(--tinta);
+  border-radius: 4px;
+  background: var(--label);
+  color: var(--tinta);
+  overflow: auto;
+}
+.sorotan[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
+.sorotan::backdrop { background: rgba(29, 51, 38, 0.75); }
+
+.sorotan-gambar { position: relative; min-height: 440px; background: #dfe8d8; }
+.sorotan-gambar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sorotan-ilustrasi {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: var(--klorofil);
+}
+.sorotan-ilustrasi svg { height: 240px; width: auto; }
+.sorotan-ilustrasi p {
+  margin: 0;
+  max-width: 32ch;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--kayu);
+}
+
+.sorotan-isi { position: relative; padding: 2rem 2rem 1.75rem; }
+.sorotan-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  font-weight: 700;
+  color: var(--klorofil);
+}
+.sorotan-status::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--klorofil);
+}
+.sorotan .cap { top: 1.6rem; right: 1.6rem; }
+.sorotan .nama-latin { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.sorotan .ringkas { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--garis); }
+.sorotan .tombol-grup { margin-top: 1.4rem; }
+
+.sorotan-waktu {
+  grid-column: 1 / -1;
+  height: 5px;
+  background: var(--tabebuya);
+  transform-origin: left;
+}
+@keyframes hitung-mundur {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+.sorotan.baru .cap { animation: dicap 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.sorotan.baru[open] { animation: muncul 0.3s ease-out; }
+
+/* ---------- Permainan: tebak pohon misteri ---------- */
+.permainan {
+  width: min(1000px, 100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1.5px solid var(--tinta);
+  border-radius: 4px;
+  background: var(--label);
+  color: var(--tinta);
+  overflow: auto;
+}
+.permainan::backdrop { background: rgba(29, 51, 38, 0.78); }
+
+.main-kepala {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--garis);
+}
+.main-langkah { margin: 0; font-weight: 700; color: var(--klorofil); white-space: nowrap; }
+.main-bintang { display: flex; gap: 0.2rem; margin-left: auto; }
+.main-bintang .bintang { width: 1.7rem; height: 1.7rem; color: #d3dbcc; }
+.main-bintang .bintang.isi { color: var(--tabebuya); }
+.main-bintang .bintang.baru { animation: bintang-muncul 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+@keyframes bintang-muncul {
+  from { transform: scale(2) rotate(-40deg); }
+  to   { transform: scale(1) rotate(0); }
+}
+.main-tutup {
+  width: 2.3rem;
+  height: 2.3rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--tinta);
+  background: none;
+  border: 1px solid var(--garis);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.main-tutup:hover { border-color: var(--tinta); }
+
+.main-badan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+
+.main-gambar { position: relative; margin: 0; min-height: 460px; background: #dfe8d8; }
+.main-gambar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.main-gambar[data-tahap="soal"] img { object-fit: contain; background: var(--tinta); }
+.main-ilustrasi { position: absolute; inset: 0; display: grid; place-content: center; }
+.main-ikon { width: 11rem; height: 11rem; color: var(--klorofil); }
+.main-ikon.samar { opacity: 0.3; }
+.main-gambar figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  color: var(--label);
+  background: rgba(29, 51, 38, 0.82);
+}
+.main-gambar figcaption:empty { display: none; }
+
+/* Tanda tanya besar seperti cap di label yang belum diisi */
+.main-misteri {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  display: grid;
+  place-content: center;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: var(--tabebuya);
+  border: 3px dashed var(--tinta);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.main-dicap {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--tabebuya);
+  border: 3px double var(--tinta);
+  border-radius: 4px;
+  transform: rotate(-8deg);
+}
+.permainan.terbuka .main-dicap { animation: dicap 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.permainan.terbuka .main-hasil { animation: muncul 0.35s ease-out; }
+
+.main-soal, .main-hasil { padding: 1.75rem 2rem 1.75rem; }
+.main-soal h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin-bottom: 1rem; }
+.main-petunjuk {
+  margin: -0.3rem 0 1.1rem;
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  border-left: 4px solid var(--tabebuya);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.main-pilihan { display: grid; gap: 0.6rem; }
+.main-pilihan.berikon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.main-opsi {
+  font: inherit;
+  color: var(--tinta);
+  text-align: left;
+  background: var(--label);
+  border: 1.5px solid var(--garis);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.berikon .main-opsi { flex-direction: column; text-align: center; padding: 0.9rem 0.6rem; }
+.main-opsi:hover:not(:disabled) { border-color: var(--klorofil); background: #f2f7ee; }
+.main-opsi:focus-visible { outline: 2px solid var(--klorofil); outline-offset: 2px; }
+.main-opsi:disabled { cursor: default; opacity: 0.5; }
+.main-opsi.benar { opacity: 1; border-color: var(--klorofil); background: #e2efdc; }
+.main-opsi.salah { opacity: 1; border-color: var(--galat); background: #f5e2dc; }
+.opsi-ikon { width: 3.4rem; height: 3.4rem; color: var(--klorofil); flex: none; }
+
+.main-umpan {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 4px solid var(--klorofil);
+  background: #eef5ea;
+}
+.main-umpan[data-hasil="salah"] { border-left-color: var(--galat); background: #f8ece8; }
+.main-soal .tombol-grup { align-items: center; margin-top: 1.25rem; }
+
+.main-skor { margin: 0 0 0.9rem; font-weight: 700; color: var(--klorofil); }
+.main-hasil .nama-latin { margin-right: 0; }
+.main-hasil .tombol-grup { margin-top: 1.4rem; }
+
+.kaki {
+  margin-top: 4rem;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--garis);
+  color: var(--kayu);
+  font-size: 0.95rem;
+}
+
+/* ---------- Layar kecil (HP) ---------- */
+@media (max-width: 860px) {
+  .pengamatan { grid-template-columns: 1fr; }
+  .kamus { grid-template-columns: 1fr; gap: 1.5rem; }
+  .alur { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alur li::after { display: none; }
+  .sorotan[open] { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+  .sorotan-gambar { min-height: 240px; }
+  .sorotan-ilustrasi svg { height: 140px; }
+  .main-badan { grid-template-columns: 1fr; }
+  .main-gambar { min-height: 250px; }
+  .main-ikon { width: 7rem; height: 7rem; }
+}
+@media (max-width: 560px) {
+  .kepala { flex-direction: column; align-items: flex-start; }
+  .label { padding: 1.6rem 1.3rem; }
+  .cap { width: 4.3rem; height: 4.3rem; }
+  .cap strong { font-size: 1.2rem; }
+  .nama-latin { margin-right: 4.6rem; }
+  .alur { grid-template-columns: 1fr; }
+  .pilihan .ikon { width: 2.2rem; height: 2.2rem; }
+  .pilihan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .main-soal, .main-hasil { padding: 1.3rem 1.2rem; }
+  .main-kepala { padding: 0.7rem 0.8rem 0.7rem 1.1rem; gap: 0.6rem; }
+  .main-bintang .bintang { width: 1.3rem; height: 1.3rem; }
+  .opsi-ikon { width: 2.6rem; height: 2.6rem; }
+  .album { grid-template-columns: 1fr; }
+  .album .tombol-teks { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .label.baru .cap, .label.baru #labelIsi { animation: none; }
+  .sorotan.baru .cap, .sorotan.baru[open] { animation: none; }
+  .main-bintang .bintang.baru, .permainan.terbuka .main-dicap, .permainan.terbuka .main-hasil { animation: none; }
+  .album-batang span { transition: none; }
+}

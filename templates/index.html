@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenali Pohon dari Daunnya | Lab Merdeka UNESA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-tutup="{{ tutup_otomatis }}">
+  {% set ikon_url = url_for('static', filename='ikon-daun.svg') %}
+
+  <header class="kepala">
+    <div class="merek">
+      <svg class="ikon-daun" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 27C6 14 14 5 27 5c0 13-8 22-21 22z"/>
+        <path d="M6 27L19 14M12 21h6M15 18v-5"/>
+      </svg>
+      <div>
+        <h1>Kenali pohon dari daunnya</h1>
+        <p class="lokasi">{{ lokasi }}</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#koleksi">Koleksi pohon</a>
+      <a href="#istilah">Istilah daun</a>
+      <a href="#cara-kerja">Cara kerja</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== 1. Kamera dan kartu pohon ===================== -->
+    <section class="pengamatan">
+      <div class="kamera">
+        <div class="layar" id="layar">
+          <img id="video" alt="Tayangan kamera dengan kotak deteksi daun">
+          <div class="layar-kosong">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M20 100C20 52 50 20 100 20c0 50-32 80-80 80z"/>
+              <path d="M20 100L72 48M40 80h22M52 68V48M60 60h18"/>
+            </svg>
+            <p>Kamera belum menyala</p>
+          </div>
+          <span class="sudut sudut-1"></span>
+          <span class="sudut sudut-2"></span>
+          <span class="sudut sudut-3"></span>
+          <span class="sudut sudut-4"></span>
+        </div>
+
+        <p class="status" id="status" data-keadaan="mati">
+          <span class="titik" aria-hidden="true"></span>
+          <span id="teksStatus">Kamera mati</span>
+        </p>
+
+        <div class="tombol-grup">
+          <button type="button" class="tombol utama" id="tombolKamera">Nyalakan kamera</button>
+          <button type="button" class="tombol kedua" id="tombolUnggah">Unggah foto daun</button>
+          <input type="file" id="inputFoto" accept="image/*" hidden>
+        </div>
+        <fieldset class="mode" id="mode">
+          <legend>Saat daun dikenali</legend>
+          <label><input type="radio" name="mode" value="tebak" checked> Main tebak-tebakan dulu</label>
+          <label><input type="radio" name="mode" value="sorot"> Langsung tampilkan pohonnya</label>
+          <label><input type="radio" name="mode" value="kartu"> Isi kartu saja</label>
+        </fieldset>
+        <p class="petunjuk">Dekatkan satu helai daun ke kamera dengan jarak sekitar 20–30 cm. Latar polos dan cahaya terang membuat hasilnya lebih tepat.</p>
+      </div>
+
+      <article class="label" id="label" aria-live="polite">
+        <!-- Tampil sebelum ada daun yang dikenali -->
+        <div id="labelKosong" class="label-kosong">
+          <h2>Belum ada daun yang dikenali</h2>
+          <p>Nyalakan kamera lalu dekatkan satu daun, atau pilih pohon dari koleksi di bawah untuk membaca datanya.</p>
+
+          <figure class="anatomi">
+            <svg viewBox="0 0 340 215" role="img" aria-label="Bagian-bagian daun: ujung, tepi, tulang, dan tangkai daun">
+              <path class="helai" d="M60 100 C110 30 230 40 290 100 C230 160 110 170 60 100 Z"/>
+              <path class="tulang" d="M15 112 L60 100 L290 100 M100 100 L125 62 M100 100 L125 138 M150 100 L175 56 M150 100 L175 144 M200 100 L222 62 M200 100 L222 138 M245 100 L262 78 M245 100 L262 122"/>
+              <path class="penunjuk" d="M290 100 L300 72 M175 47 L175 26 M200 100 L200 186 M32 108 L32 150"/>
+              <text x="300" y="64">Ujung daun</text>
+              <text x="175" y="18">Tepi daun</text>
+              <text x="200" y="205">Tulang daun</text>
+              <text x="40" y="168">Tangkai daun</text>
+            </svg>
+            <figcaption>Model YOLOv8 membedakan pohon dari bentuk helai, tepi, ujung, dan pola tulang daunnya.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Tampil setelah daun dikenali atau pohon dipilih dari koleksi -->
+        <div id="labelIsi" hidden>
+          <div class="cap" id="cap" hidden>
+            <strong id="capAngka">0%</strong>
+            <span>yakin</span>
+          </div>
+          <figure class="galeri" id="galeri">
+            <div class="galeri-bingkai">
+              <img id="galeriFoto" alt="" hidden>
+              <div class="galeri-kosong" id="galeriKosong">
+                <span id="galeriIkon"></span>
+                <p id="galeriCatatan"></p>
+              </div>
+            </div>
+            <div class="galeri-pilih" role="group" aria-label="Pilih foto">
+              <button type="button" data-galeri="pohon" aria-pressed="true">Pohon</button>
+              <button type="button" data-galeri="daun" aria-pressed="false">Daun</button>
+              <button type="button" data-galeri="bunga" aria-pressed="false">Bunga</button>
+              <button type="button" data-galeri="buah" aria-pressed="false">Buah dan biji</button>
+            </div>
+          </figure>
+          <p class="nama-latin" id="namaLatin"></p>
+          <h2 class="nama" id="nama"></h2>
+          <p class="famili" id="famili"></p>
+          <p class="nama-lain" id="namaLain"></p>
+          <p class="deskripsi" id="deskripsi"></p>
+
+          <div class="tab" role="tablist" aria-label="Informasi pohon">
+            <button type="button" role="tab" id="tab-daun" aria-controls="panel-daun" aria-selected="true">Daun</button>
+            <button type="button" role="tab" id="tab-pohon" aria-controls="panel-pohon" aria-selected="false">Pohon</button>
+            <button type="button" role="tab" id="tab-biji" aria-controls="panel-biji" aria-selected="false">Bunga dan biji</button>
+            <button type="button" role="tab" id="tab-klasifikasi" aria-controls="panel-klasifikasi" aria-selected="false">Klasifikasi</button>
+            <button type="button" role="tab" id="tab-manfaat" aria-controls="panel-manfaat" aria-selected="false">Manfaat</button>
+          </div>
+
+          <!-- Tab Daun -->
+          <div class="panel" id="panel-daun" role="tabpanel" aria-labelledby="tab-daun">
+            <div id="profilDaun" class="profil"></div>
+            <section id="bagianCiriDaun" class="bagian">
+              <h3>Ciri daun</h3>
+              <ul id="ciriDaun"></ul>
+            </section>
+          </div>
+
+          <!-- Tab Pohon -->
+          <div class="panel" id="panel-pohon" role="tabpanel" aria-labelledby="tab-pohon" hidden>
+            <dl class="ringkas">
+              <div id="barisAsal"><dt>Asal</dt><dd id="asal"></dd></div>
+              <div id="barisHabitat"><dt>Habitat</dt><dd id="habitat"></dd></div>
+              <div id="barisTinggi"><dt>Tinggi</dt><dd id="tinggi"></dd></div>
+              <div id="barisLokasi"><dt>Lokasi</dt><dd id="lokasi"></dd></div>
+            </dl>
+            <figure class="skala" id="skala">
+              <div class="skala-area" id="skalaArea">
+                <span class="skala-atas" id="skalaAtas"></span>
+                <span class="skala-bawah">0 m</span>
+                <svg class="skala-pohon" viewBox="0 0 40 60" aria-hidden="true"><use href="{{ ikon_url }}#pohon"></use></svg>
+                <div class="skala-orang" id="skalaOrang">
+                  <span>Kamu</span>
+                  <svg viewBox="0 0 12 30" aria-hidden="true"><use href="{{ ikon_url }}#orang"></use></svg>
+                </div>
+              </div>
+              <figcaption id="teksSkala"></figcaption>
+            </figure>
+            <section id="bagianCiriPohon" class="bagian">
+              <h3>Ciri pohon</h3>
+              <p id="ciriPohon"></p>
+            </section>
+          </div>
+
+          <!-- Tab Bunga dan biji -->
+          <div class="panel" id="panel-biji" role="tabpanel" aria-labelledby="tab-biji" hidden>
+            <section id="bagianBunga" class="bagian">
+              <h3>Bunga</h3>
+              <p id="bunga"></p>
+            </section>
+            <section id="bagianBuah" class="bagian">
+              <h3>Buah dan biji</h3>
+              <p id="buahBiji"></p>
+            </section>
+            <section id="bagianBiak" class="bagian">
+              <h3>Cara berkembang biak</h3>
+              <ul id="perkembangbiakan"></ul>
+            </section>
+          </div>
+
+          <!-- Tab Klasifikasi -->
+          <div class="panel" id="panel-klasifikasi" role="tabpanel" aria-labelledby="tab-klasifikasi" hidden>
+            <p class="pengantar">Makhluk hidup dikelompokkan secara bertingkat. Semakin ke bawah, kelompoknya semakin khusus, sampai satu jenis pohon.</p>
+            <ol class="tangga" id="tangga"></ol>
+          </div>
+
+          <!-- Tab Manfaat -->
+          <div class="panel" id="panel-manfaat" role="tabpanel" aria-labelledby="tab-manfaat" hidden>
+            <section id="bagianManfaat" class="bagian">
+              <ul id="manfaat"></ul>
+            </section>
+            <section id="bagianFakta" class="bagian fakta-unik">
+              <h3>Tahukah kamu?</h3>
+              <p id="faktaUnik"></p>
+            </section>
+          </div>
+
+          <p class="catatan" id="catatan" hidden>Data edukasi pohon ini belum diisi. Lengkapi di file data/pohon.json, lalu muat ulang halaman.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== 2. Koleksi pohon ===================== -->
+    <section class="koleksi" id="koleksi">
+      <h2>Koleksi pohon</h2>
+      <p class="sub">{{ data_pohon|length }} jenis pohon yang bisa dikenali. Pohon yang berhasil kamu tebak mendapat bintang. Pilih salah satu untuk membaca datanya.</p>
+
+      <div class="album" id="album">
+        <p class="album-teks"><strong id="albumJumlah">0</strong> dari {{ data_pohon|length }} pohon sudah ditemukan, <strong id="albumBintang">0</strong> bintang terkumpul</p>
+        <div class="album-batang" aria-hidden="true"><span id="albumIsi"></span></div>
+        <button type="button" class="tombol-teks" id="albumUlang" hidden>Mulai ulang album</button>
+      </div>
+
+      <div class="saring" role="group" aria-label="Saring berdasarkan jenis daun">
+        <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-saring="tunggal" aria-pressed="false">Daun tunggal</button>
+        <button type="button" data-saring="majemuk" aria-pressed="false">Daun majemuk</button>
+      </div>
+
+      <ul class="daftar">
+        {% for kunci, pohon in data_pohon.items() %}
+        {% set profil = pohon.profil_daun or {} %}
+        <li data-jenis="{{ profil.jenis or '' }}">
+          <button type="button" class="tag" data-kunci="{{ kunci }}" aria-pressed="false">
+            {% if profil.bentuk %}
+            <svg class="tag-ikon" aria-hidden="true"><use href="{{ ikon_url }}#{{ profil.jenis if profil.jenis and profil.jenis != 'tunggal' else profil.bentuk }}"></use></svg>
+            {% endif %}
+            <span class="tag-teks">
+              <span class="tag-nama">{{ pohon.nama }}</span>
+              <span class="tag-bintang" data-bintang-untuk="{{ kunci }}" hidden></span>
+              <em class="tag-latin">{{ pohon.nama_latin or "Nama latin belum diisi" }}</em>
+              {% if (pohon.klasifikasi or {}).famili %}<span class="tag-famili">{{ pohon.klasifikasi.famili }}</span>{% endif %}
+            </span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- ===================== 3. Kamus istilah daun ===================== -->
+    <section class="istilah" id="istilah">
+      <h2>Kenali istilah daun</h2>
+      <p class="sub">Istilah yang dipakai di kartu pohon untuk menggambarkan daun. Coba cocokkan dengan daun di sekitarmu.</p>
+      <div class="kamus" id="kamus"></div>  <!-- diisi oleh istilah.js -->
+    </section>
+
+    <!-- ===================== 4. Cara kerja ===================== -->
+    <section class="cara-kerja" id="cara-kerja">
+      <h2>Bagaimana komputer mengenali daun?</h2>
+      <p class="sub">Sebelum dipakai, model YOLOv8 dilatih dengan kumpulan foto daun yang sudah diberi label nama pohonnya. Setelah itu, prosesnya berjalan seperti ini.</p>
+      <ol class="alur">
+        <li>
+          <svg class="ikon" aria-hidden="true"><use href="{{ ikon_url }}#cara-kamera"></use></svg>
+          <strong>Kamera menangkap gambar</strong>
+          <p>Kamera mengirim gambar ke komputer secara terus-menerus.</p>
+        </li>
+        <li>
+          <svg class="ikon" aria-hidden="true"><use href="{{ ikon_url }}#cara-yolo"></use></svg>
+          <strong>YOLOv8 mencari daun</strong>
+          <p>Model melihat seluruh gambar sekaligus dan memberi kotak di sekitar daun. YOLO adalah singkatan dari You Only Look Once.</p>
+        </li>
+        <li>
+          <svg class="ikon" aria-hidden="true"><use href="{{ ikon_url }}#cara-kelas"></use></svg>
+          <strong>Menebak jenis pohon</strong>
+          <p>Setiap kotak diberi nama pohon dan tingkat keyakinan, misalnya Mangga 87%.</p>
+        </li>
+        <li>
+          <svg class="ikon" aria-hidden="true"><use href="{{ ikon_url }}#cara-kartu"></use></svg>
+          <strong>Menampilkan data pohon</strong>
+          <p>Nama pohon dicocokkan dengan data edukasi, lalu tampil di kartu pohon.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    Proyek deteksi daun dengan YOLOv8, Universitas Negeri Surabaya.
+  </footer>
+
+  <!-- ===================== Sorotan: muncul otomatis saat daun dikenali ===================== -->
+  <dialog class="sorotan" id="sorotan" aria-labelledby="sorotanNama">
+    <div class="sorotan-gambar">
+      <img id="sorotanFoto" alt="" hidden>
+      <div class="sorotan-ilustrasi" id="sorotanIlustrasi">
+        <svg viewBox="0 0 40 60" aria-hidden="true"><use href="{{ ikon_url }}#pohon"></use></svg>
+        <p id="sorotanCatatanFoto"></p>
+      </div>
+    </div>
+
+    <div class="sorotan-isi">
+      <p class="sorotan-status" id="sorotanStatus">Daun berhasil dikenali</p>
+      <div class="cap" id="sorotanCap">
+        <strong id="sorotanAngka">0%</strong>
+        <span>yakin</span>
+      </div>
+      <p class="nama-latin" id="sorotanLatin"></p>
+      <h2 class="nama" id="sorotanNama"></h2>
+      <p class="famili" id="sorotanFamili"></p>
+      <p class="deskripsi" id="sorotanDeskripsi"></p>
+
+      <dl class="ringkas">
+        <div id="sorotanBarisDaun"><dt>Daun</dt><dd id="sorotanDaun"></dd></div>
+        <div id="sorotanBarisTinggi"><dt>Tinggi</dt><dd id="sorotanTinggi"></dd></div>
+        <div id="sorotanBarisAsal"><dt>Asal</dt><dd id="sorotanAsal"></dd></div>
+      </dl>
+
+      <div class="tombol-grup">
+        <button type="button" class="tombol utama" id="tombolSelengkapnya">Baca selengkapnya</button>
+        <button type="button" class="tombol kedua" id="tombolTutup">Tutup</button>
+      </div>
+    </div>
+
+    <div class="sorotan-waktu" id="sorotanWaktu" aria-hidden="true"></div>
+  </dialog>
+
+  <!-- ===================== Permainan: tebak pohon misteri ===================== -->
+  <dialog class="permainan" id="permainan" aria-labelledby="mainJudul">
+    <div class="main-kepala">
+      <p class="main-langkah" id="mainLangkah"></p>
+      <div class="main-bintang" id="mainBintang" role="img"></div>
+      <button type="button" class="main-tutup" id="mainTutup" aria-label="Tutup permainan">&times;</button>
+    </div>
+
+    <div class="main-badan">
+      <figure class="main-gambar" id="mainGambar">
+        <img id="mainCuplikan" alt="" hidden>
+        <div class="main-ilustrasi" id="mainIlustrasi"></div>
+        <span class="main-misteri" id="mainMisteri" aria-hidden="true">?</span>
+        <span class="main-dicap" id="mainDicap" hidden>Ditemukan</span>
+        <figcaption id="mainKeteranganGambar"></figcaption>
+      </figure>
+
+      <!-- Tahap soal -->
+      <div class="main-soal" id="mainSoal">
+        <h2 id="mainJudul"></h2>
+        <p class="main-petunjuk" id="mainPetunjuk" hidden></p>
+        <div class="main-pilihan" id="mainPilihan" role="group" aria-labelledby="mainJudul"></div>
+        <p class="main-umpan" id="mainUmpan" aria-live="polite" hidden></p>
+        <div class="tombol-grup">
+          <button type="button" class="tombol utama" id="mainLanjut" hidden>Lanjut</button>
+          <button type="button" class="tombol-teks" id="mainLewati">Lewati, langsung lihat jawabannya</button>
+        </div>
+      </div>
+
+      <!-- Tahap kartu terbuka -->
+      <div class="main-hasil" id="mainHasil" hidden>
+        <p class="main-skor" id="mainSkor"></p>
+        <p class="nama-latin" id="mainLatin"></p>
+        <h2 class="nama" id="mainNama"></h2>
+        <p class="famili" id="mainFamili"></p>
+        <p class="deskripsi" id="mainDeskripsi"></p>
+        <div class="tombol-grup">
+          <button type="button" class="tombol utama" id="mainBonus">Soal bonus</button>
+          <button type="button" class="tombol kedua" id="mainKartu">Lihat kartu lengkap</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script id="data-pohon" type="application/json">{{ data_pohon|tojson }}</script>
+  <script>
+    const DATA_POHON = JSON.parse(document.getElementById('data-pohon').textContent);
+    const TUTUP_OTOMATIS_DETIK = Number(document.body.dataset.tutup);
+  </script>
+  <script src="{{ url_for('static', filename='istilah.js') }}"></script>
+  <script src="{{ url_for('static', filename='sorotan.js') }}"></script>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
