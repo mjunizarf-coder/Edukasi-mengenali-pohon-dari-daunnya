@@ -1,141 +1,112 @@
 # Kenali Pohon dari Daunnya
 
-Sistem deteksi dan klasifikasi jenis pohon berdasarkan bentuk daun menggunakan **YOLOv8**, dilengkapi website edukasi interaktif. Sistem ini dibuat untuk pohon-pohon di **Lab Merdeka Universitas Negeri Surabaya (belakang Rektorat)**.
+**Lab Merdeka · Universitas Negeri Surabaya**
 
-Dekatkan satu helai daun ke kamera. Sistem mengenali pohonnya, mengajak pengguna menebak lewat permainan singkat, lalu membuka kartu pohon lengkap: nama latin, klasifikasi, asal, habitat, ciri daun, bunga, buah dan biji, cara berkembang biak, manfaat, dan galeri foto.
+Arahkan kamera ke sehelai daun untuk mengenal pohon di sekitar Lab Merdeka, belakang Rektorat UNESA. Aplikasi menggunakan YOLOv8 untuk mendeteksi daun dan menghubungkannya dengan koleksi 14 jenis pohon. Pengunjung bisa membaca kartu pohon atau menebak jenisnya lewat kuis.
 
----
+[Mulai di laptop](#jalankan-di-laptop) · [Catatan lapangan](docs/lab-merdeka/README.md) · [Dataset dan pelatihan](docs/pelatihan.md) · [Panduan Streamlit](docs/github.md)
 
-## Fitur
+## Uji lapangan di Lab Merdeka UNESA
 
-- **Deteksi real-time** dari webcam, atau dari foto yang diunggah
-- **14 jenis pohon**: angsana, bakau hitam, glodokan, jati, kelengkeng, kupu-kupu, matoa, melati tempel, melinjo, nangka, pisang, sawo, sirsak, tabebuya ungu
-- **Permainan "tebak pohon misteri"**: 3 soal tentang ciri daun sebelum nama pohon dibuka, ditambah 2 soal bonus dan album bintang
-- **Kartu pohon** dengan galeri foto (pohon, daun, bunga, buah) dan 5 tab informasi
-- **Kamus istilah daun** bergambar (jenis, bentuk, tepi daun)
-- **Data edukasi terpisah** di `data/pohon.json`: bisa diubah tanpa training ulang
-- **Versi website online (Streamlit)** yang bisa dibuka lewat link, lengkap dengan papan skor dan statistik deteksi di database
+Empat tangkapan layar berikut memperlihatkan hasil deteksi dari kamera ponsel saat menggunakan aplikasi Streamlit. Klik gambar untuk melihat tampilan aslinya.
 
-<!-- Tangkapan layar: simpan di docs/gambar/ dengan nama permainan.jpg, kartu.jpg, koleksi.jpg,
-     lalu tulis di sini, contoh: ![Permainan tebak pohon](docs/gambar/permainan.jpg) -->
+| Pisang | Kelengkeng | Melinjo | Jati |
+| :---: | :---: | :---: | :---: |
+| [![Prediksi pisang pada daun yang masih menempel di tanaman](docs/lab-merdeka/pisang.webp)](docs/lab-merdeka/pisang.webp) | [![Prediksi kelengkeng dengan latar paving](docs/lab-merdeka/kelengkeng.webp)](docs/lab-merdeka/kelengkeng.webp) | [![Prediksi melinjo dengan latar dedaunan](docs/lab-merdeka/melinjo.webp)](docs/lab-merdeka/melinjo.webp) | [![Prediksi jati dengan latar batang dan tanah](docs/lab-merdeka/jati.webp)](docs/lab-merdeka/jati.webp) |
+| **0,81** | **0,75** | **0,94** | **0,87** |
+
+Angka di bawah gambar menunjukkan keyakinan model pada kotak deteksi yang terlihat. Akurasi keseluruhan perlu diukur secara terpisah dengan data berlabel.
+
+*Dokumentasi lapangan oleh Mukhammad Junizar Firmansyah, Lab Merdeka UNESA.*
 
 
----
+## Jalankan di laptop
 
-## Mulai cepat
+**Model sudah tersedia di `model/best.pt`.** Aplikasi bisa dicoba tanpa mengunduh dataset, membuat akun Roboflow, atau melatih ulang model.
 
-Butuh **Python 3.10 atau 3.11** dan **Git**. Untuk detail tiap langkah, lihat [docs/instalasi.md](docs/instalasi.md).
+Gunakan Python 3.12 64-bit. Ekstrak ZIP atau klona repositori, lalu buka terminal di folder yang memuat `pengaturan.py`. Instalasi pertama memerlukan internet. Perintah ini memakai PyTorch CPU agar bisa digunakan tanpa GPU NVIDIA.
+
+### Windows · PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe 4_run_website.py
+```
+
+### Linux · x86-64
 
 ```bash
-# 1. Ambil kode
-git clone https://github.com/USERNAME/deteksi-pohon-daun.git
-cd deteksi-pohon-daun
-
-# 2. Buat lingkungan Python dan pasang library
-python -m venv venv
-venv\Scripts\activate            # Windows
-# source venv/bin/activate       # Mac / Linux
-pip install -r requirements.txt
-
-# 3. Jalankan website (model hasil training sudah tersedia di model/best.pt)
-python 4_run_website.py
+python3.12 -m venv .venv
+.venv/bin/python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python 4_run_website.py
 ```
 
-Buka **http://127.0.0.1:5000** di browser, tekan **Nyalakan kamera**, lalu dekatkan satu helai daun ke kamera.
+Di macOS dengan Apple Silicon, gunakan blok Linux dan lewati baris `--index-url` agar pip memilih paket bawaan untuk macOS.
 
-Ingin melatih model sendiri dari dataset? Isi API key Roboflow di file `.env`, lalu jalankan `python 1_download_data.py` dan `python 2_train_yolo.py`. Langkah lengkapnya ada di [docs/penggunaan.md](docs/penggunaan.md).
+Buka **[http://127.0.0.1:5000](http://127.0.0.1:5000)**. Klik **Unggah foto daun** untuk mencoba tanpa webcam. Untuk kamera langsung, klik **Nyalakan kamera**. Hentikan server dengan Ctrl+C. Saat membuka kembali proyek, cukup jalankan baris terakhir.
 
----
+<details>
+<summary>Lihat tampilan Flask di laptop</summary>
 
-## Dokumentasi
+![Halaman utama Flask untuk kamera dan unggahan](docs/tampilan.png)
 
-| Dokumen | Isi |
-|---|---|
-| [Instalasi](docs/instalasi.md) | Memasang Python, Git, library, dan menyiapkan API key |
-| [Penggunaan](docs/penggunaan.md) | Download dataset, training, tes deteksi, menjalankan website, mode permainan |
-| [Data pohon dan foto](docs/data-pohon.md) | Format `pohon.json`, menambah pohon, mengisi foto galeri |
-| [SOP pengambilan foto](docs/sop-foto.md) | Aturan foto untuk dataset, foto galeri, dan cara demo |
-| [Metodologi](docs/metodologi.md) | Latar belakang, alur sistem, deteksi dan klasifikasi, library, evaluasi |
-| [Menjalankan di komputer lain (deploy)](docs/deploy.md) | Cara orang lain menjalankan program, akses dari HP lewat WiFi, masalah umum |
-| [Upload ke GitHub](docs/upload-github.md) | Cara mengunggah dan memperbarui proyek ini di GitHub |
-| [Website online (Streamlit) dan database](docs/deploy-streamlit.md) | Menjalankan versi Streamlit, menyiapkan database Supabase, dan deploy ke Streamlit Community Cloud |
+</details>
 
----
+## Pilihan antarmuka
 
-## Struktur folder
+Perintah berikut memakai `python` dari lingkungan proyek. Di Windows ganti `python` dengan `.\.venv\Scripts\python.exe`, di Linux atau macOS gunakan `.venv/bin/python`.
 
-```
-deteksi-pohon-daun/
-├── README.md               ← halaman utama dokumentasi (file ini)
-├── requirements.txt        ← daftar library dan versinya
-├── pengaturan.py           ← semua pengaturan (epoch, kamera, port, dll)
-├── .env.example            ← contoh file API key (salin menjadi .env)
-│
-├── 1_download_data.py      ← langkah 1: download dataset dari Roboflow
-├── 2_train_yolo.py         ← langkah 2: training YOLOv8
-├── 3_run_yolo.py           ← langkah 3: tes deteksi lewat jendela kamera
-├── 4_run_website.py        ← langkah 4: menjalankan website edukasi
-├── streamlit_app.py        ← versi website online (Streamlit), dibantu streamlit_*.py
-│
-├── data_pohon.py           ← fungsi membaca dan melengkapi data pohon
-├── unduh_foto_pohon.py     ← alat bantu mengunduh foto galeri berlisensi terbuka
-├── upload_github.py        ← menyiapkan dan mengunggah proyek ke GitHub
-│
-├── data/pohon.json         ← data edukasi 14 pohon
-├── model/best.pt           ← model hasil training
-├── templates/index.html    ← halaman website
-├── static/                 ← CSS, JavaScript, ikon, dan foto galeri
-└── docs/                   ← dokumentasi lengkap dan gambar
-```
+| Kebutuhan | Perintah | Sumber gambar |
+| --- | --- | --- |
+| Demo kelas dengan video langsung | `python 4_run_website.py` | Webcam komputer yang menjalankan Flask atau unggahan |
+| Permainan, koleksi, papan skor dan statistik | `python -m streamlit run streamlit_app.py` | Kamera perangkat pengunjung atau unggahan |
+| Cek deteksi lewat jendela OpenCV | `python 3_run_yolo.py` | Webcam, tekan **q** untuk keluar |
+| Cek satu gambar | `python 3_run_yolo.py "foto daun.jpg"` | Foto di komputer, tekan tombol apa pun untuk keluar |
 
-Folder `dataset/` dan `hasil_training/` muncul setelah langkah 1 dan 2. Keduanya tidak diunggah ke GitHub karena ukurannya besar dan bisa dibuat ulang.
+Gunakan satu aplikasi kamera pada satu waktu. Untuk melihat hasil terbaik, ambil satu daun utuh dengan pencahayaan merata dan latar polos. Mode tebak menyembunyikan nama pada gambar sampai kartu dibuka.
 
----
+## Peta proyek
 
-## Cara kerja singkat
+| Lokasi | Fungsi |
+| --- | --- |
+| [pengaturan.py](pengaturan.py) | Kamera, ambang deteksi, lokasi, port, dataset dan parameter pelatihan |
+| [daun/inferensi.py](daun/inferensi.py) | Memuat YOLO dan memilih deteksi dengan keyakinan tertinggi |
+| [daun/kamera.py](daun/kamera.py), [daun/cli.py](daun/cli.py) | Akses kamera dan tampilan OpenCV |
+| [daun/web.py](daun/web.py), [templates](templates), [static](static) | Server Flask, halaman, permainan, ikon dan foto |
+| [daun/streamlit_ui](daun/streamlit_ui) | Halaman Streamlit, kartu, kuis dan database |
+| [daun/katalog.py](daun/katalog.py), [data/pohon.json](data/pohon.json) | Pencocokan nama kelas ke data edukasi |
+| [daun/dataset.py](daun/dataset.py), [daun/latih.py](daun/latih.py) | Penyiapan data dan pelatihan opsional |
+| [tests](tests) | Tes model, unggahan, kamera simulasi, galeri, permainan dan penanganan data |
 
-```
-Kamera ─► OpenCV ─► YOLOv8 (deteksi + klasifikasi) ─► kelas + keyakinan
-                                                            │
-Browser ◄── video berkotak deteksi                          ▼
-Browser ◄── permainan dan kartu pohon ◄──── dicocokkan dengan data/pohon.json
+## Model dan data
+
+Versi ini mempertahankan YOLOv8n deteksi dengan ambang keyakinan **0,50**. Semua kotak yang lolos ambang tetap digambar. Kartu pohon menggunakan prediksi dengan keyakinan tertinggi. Angka tersebut menyatakan keyakinan model untuk suatu deteksi.
+
+Model lama menyimpan 15 ID kelas. ID 0 bernama `0` dan tidak memiliki kartu edukasi. ID 1–14 sesuai dengan 14 jenis pohon. Urutan kelas dipertahankan agar bobot dan label tetap cocok. Lihat [dataset lama dan pelatihan](docs/pelatihan.md).
+
+## Pengujian dan bantuan
+
+```bash
+python -m pip check
+python -m unittest discover -s tests -v
 ```
 
-YOLOv8 menemukan letak daun (kotak/bounding box) sekaligus menentukan jenis pohonnya (kelas dan tingkat keyakinan) dalam satu kali proses. Penjelasan lengkap ada di [docs/metodologi.md](docs/metodologi.md).
+- Jika kamera tidak terbuka, periksa izin perangkat, tutup aplikasi lain yang memakai webcam dan coba `KAMERA = 1` di pengaturan.
+- Jika muncul `ModuleNotFoundError`, pastikan pemasangan dan eksekusi memakai Python dari lingkungan yang sama.
+- Untuk galat `libGL.so.1` di Debian atau Ubuntu, pasang paket sistem yang tercantum di [packages.txt](packages.txt). Jendela OpenCV perlu sesi desktop.
+- Jika model tidak ditemukan, periksa apakah `model/best.pt` ikut diekstrak. Jalankan hanya bobot dari sumber tepercaya.
+- Untuk mengubah lokasi dan port, edit `HOST` dan `PORT`. Pertahankan alamat lokal bawaan untuk demo di satu laptop.
 
----
+## Panduan
 
-## Teknologi
-
-| Library | Fungsi |
-|---|---|
-| [Ultralytics YOLOv8](https://docs.ultralytics.com) (PyTorch) | Training dan deteksi daun |
-| [Roboflow](https://roboflow.com) | Pengelolaan dan download dataset berlabel |
-| [OpenCV](https://opencv.org) | Membaca kamera dan mengolah gambar |
-| [Flask](https://flask.palletsprojects.com) | Server website |
-| HTML, CSS, JavaScript | Tampilan website (tanpa framework) |
-
----
-
-## Hasil training
-
-| Metrik | Nilai |
-|---|---|
-| Precision | 0,824 |
-| Recall | 0,755 |
-| mAP50 | 0,816 |
-| mAP50-95 | 0,754 |
-
-Nilai pada data validasi, model terbaik di epoch 36 (YOLOv8n, 640 px).
-
-Grafik lengkap (loss, mAP, confusion matrix) dibuat otomatis di `hasil_training/daun_pohon/`. Salin `results.png` dan `confusion_matrix.png` ke `docs/gambar/` jika ingin ditampilkan di sini.
-
----
+- [Menyiapkan GitHub dan Streamlit](docs/github.md)
+- [Menggunakan dataset lama atau melatih ulang](docs/pelatihan.md)
+- [Mengedit kartu dan foto](docs/data-pohon.md)
+- [Panduan pengambilan foto](docs/sop-foto.md)
 
 ## Kredit
 
-- Dataset daun dikelola di Roboflow.
-- Foto galeri dari iNaturalist dan Wikimedia Commons dengan lisensi Creative Commons. Daftar pemotret dan lisensinya ada di `static/foto/SUMBER_FOTO.csv`.
-- Dibuat oleh Mukhammad Junizar Firmansyah, S1 Teknik Elektro, Universitas Negeri Surabaya.
-
-Kode program menggunakan [lisensi MIT](LICENSE).
+Dikembangkan oleh Mukhammad Junizar Firmansyah untuk Lab Merdeka UNESA. Lihat [lisensi kode proyek](LICENSE), [atribusi foto per berkas](static/foto/SUMBER_FOTO.csv), [sumber dataset](https://universe.roboflow.com/celines-workspace-nrffi/dataset-ai-qgdbj/dataset/1) dan [Ultralytics](https://github.com/ultralytics/ultralytics). Periksa ketentuan masing-masing komponen sebelum mendistribusikan ulang. Sejumlah foto memakai lisensi CC BY-NC.

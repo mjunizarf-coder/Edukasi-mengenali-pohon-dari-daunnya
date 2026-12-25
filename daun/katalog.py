@@ -4,6 +4,7 @@ DATA POHON
 Fungsi kecil untuk membaca data edukasi pohon dari data/pohon.json
 dan mencocokkannya dengan nama kelas hasil deteksi YOLO.
 """
+
 import json
 
 import pengaturan as cfg
@@ -84,5 +85,6 @@ def lengkapi_data_pohon(daftar_kelas):
             kelas_baru.append(nama_kelas)
 
     contoh_tidak_terpakai = [k for k in data if k not in kunci_dataset]
-    simpan_data_pohon(data)
+    if kelas_baru:
+        simpan_data_pohon(data)
     return kelas_baru, contoh_tidak_terpakai

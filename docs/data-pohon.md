@@ -60,7 +60,7 @@ Semua informasi yang tampil di website diambil dari `data/pohon.json`, dan foto 
 ## Menambah pohon baru
 
 1. Tambahkan foto daun pohon baru ke dataset di Roboflow, beri label, lalu buat versi dataset baru.
-2. Ubah `ROBOFLOW_VERSION` di `pengaturan.py` ke versi baru, hapus folder `dataset/`, lalu jalankan `python 1_download_data.py`. Isian kosong untuk kelas baru otomatis ditambahkan ke `pohon.json`.
+2. Ubah `ROBOFLOW_VERSION` di `pengaturan.py` ke versi baru, pindahkan folder `dataset/` lama ke lokasi cadangan, lalu jalankan `python 1_download_data.py`. Isian kosong untuk kelas baru otomatis ditambahkan ke `pohon.json`.
 3. Training ulang: `python 2_train_yolo.py`.
 4. Lengkapi data pohon baru di `pohon.json` mengikuti format di atas.
 
@@ -79,12 +79,12 @@ Contoh: `jati_daun.jpg`, `tabebuya_ungu_bunga.jpg`. Foto yang belum ada otomatis
 
 ### Mengunduh foto otomatis
 
-Skrip `unduh_foto_pohon.py` mencari foto berlisensi terbuka dari iNaturalist dan Wikimedia Commons (butuh internet):
+Skrip `tools/unduh_foto_pohon.py` mencari foto berlisensi terbuka dari iNaturalist dan Wikimedia Commons (butuh internet):
 
 ```bash
-python unduh_foto_pohon.py                       # semua pohon, 6 kandidat per bagian
-python unduh_foto_pohon.py --pohon jati nangka   # pohon tertentu saja
-python unduh_foto_pohon.py --pilih jati daun 3   # ganti foto daun jati dengan kandidat nomor 3
+python tools/unduh_foto_pohon.py                       # semua pohon, 6 kandidat per bagian
+python tools/unduh_foto_pohon.py --pohon jati nangka   # pohon tertentu saja
+python tools/unduh_foto_pohon.py --pilih jati daun 3   # ganti foto daun jati dengan kandidat nomor 3
 ```
 
 - Kandidat nomor 1 langsung disalin ke `static/foto/`.

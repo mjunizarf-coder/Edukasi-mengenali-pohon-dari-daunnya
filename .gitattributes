@@ -1,2 +1,7 @@
-# Akhir baris otomatis menyesuaikan sistem operasi
 * text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.pt binary
+*.jpg binary
+*.png binary

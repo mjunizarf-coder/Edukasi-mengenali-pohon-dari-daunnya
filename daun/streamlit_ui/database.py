@@ -14,29 +14,33 @@ Database yang dipakai dipilih otomatis:
 Data pohon (data/pohon.json), foto, dan model tetap dibaca dari file di repository,
 bukan dari database ini.
 """
+
 from datetime import datetime, timezone
-from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 from sqlalchemy import Column, DateTime, Float, Integer, MetaData, String, Table, select
 
-FILE_SQLITE = Path(__file__).resolve().parent / "data" / "riwayat.db"
+from pengaturan import FOLDER_PROYEK
+
+FILE_SQLITE = FOLDER_PROYEK / "data" / "riwayat.db"
 
 # ---------- Struktur tabel (dibuat otomatis jika belum ada) ----------
 metadata = MetaData()
 
 RIWAYAT = Table(
-    "riwayat_deteksi", metadata,
+    "riwayat_deteksi",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("waktu", DateTime, nullable=False),
     Column("kunci_pohon", String(50), nullable=False),
     Column("keyakinan", Float),
-    Column("sumber", String(20)),          # "kamera" atau "unggah"
+    Column("sumber", String(20)),  # "kamera" atau "unggah"
 )
 
 SKOR = Table(
-    "papan_skor", metadata,
+    "papan_skor",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("waktu", DateTime, nullable=False),
     Column("nama", String(40), nullable=False),
@@ -49,7 +53,7 @@ def database_online():
     """True jika alamat database online sudah diisi di Secrets."""
     try:
         return "database" in st.secrets.get("connections", {})
-    except Exception:            # belum ada file secrets sama sekali
+    except Exception:  # belum ada file secrets sama sekali
         return False
 
 
@@ -61,7 +65,7 @@ def koneksi():
     else:
         FILE_SQLITE.parent.mkdir(exist_ok=True)
         conn = st.connection("database", type="sql", url=f"sqlite:///{FILE_SQLITE}")
-    metadata.create_all(conn.engine)        # buat tabel jika belum ada
+    metadata.create_all(conn.engine)  # buat tabel jika belum ada
     return conn
 
 
@@ -70,7 +74,7 @@ def nama_database():
 
 
 def _sekarang():
-    return datetime.now(timezone.utc).replace(tzinfo=None)     # disimpan dalam UTC
+    return datetime.now(timezone.utc).replace(tzinfo=None)  # disimpan dalam UTC
 
 
 def _simpan(tabel, **isi):
@@ -90,13 +94,17 @@ def _baca(perintah):
         with koneksi().session as sesi:
             return pd.DataFrame(sesi.execute(perintah).mappings().all())
     except Exception as galat:
-        st.warning(f"Database belum bisa dibaca: {type(galat).__name__}. Periksa pengaturan Secrets.")
+        st.warning(
+            f"Database belum bisa dibaca: {type(galat).__name__}. Periksa pengaturan Secrets."
+        )
         return pd.DataFrame()
 
 
 # ---------- Dipakai oleh streamlit_app.py ----------
 def catat_deteksi(kunci_pohon, keyakinan, sumber):
-    return _simpan(RIWAYAT, kunci_pohon=kunci_pohon, keyakinan=round(float(keyakinan), 4), sumber=sumber)
+    return _simpan(
+        RIWAYAT, kunci_pohon=kunci_pohon, keyakinan=round(float(keyakinan), 4), sumber=sumber
+    )
 
 
 def simpan_skor(nama, kunci_pohon, bintang):
@@ -104,8 +112,11 @@ def simpan_skor(nama, kunci_pohon, bintang):
 
 
 def ambil_riwayat():
-    return _baca(select(RIWAYAT.c.waktu, RIWAYAT.c.kunci_pohon, RIWAYAT.c.keyakinan, RIWAYAT.c.sumber)
-                 .order_by(RIWAYAT.c.waktu.desc()))
+    return _baca(
+        select(
+            RIWAYAT.c.waktu, RIWAYAT.c.kunci_pohon, RIWAYAT.c.keyakinan, RIWAYAT.c.sumber
+        ).order_by(RIWAYAT.c.waktu.desc())
+    )
 
 
 def ambil_skor():
@@ -117,5 +128,7 @@ def papan_peringkat(skor):
     if skor.empty:
         return skor
     terbaik = skor.groupby(["nama", "kunci_pohon"], as_index=False)["bintang"].max()
-    hasil = terbaik.groupby("nama").agg(pohon=("kunci_pohon", "nunique"), bintang=("bintang", "sum"))
+    hasil = terbaik.groupby("nama").agg(
+        pohon=("kunci_pohon", "nunique"), bintang=("bintang", "sum")
+    )
     return hasil.sort_values(["bintang", "pohon"], ascending=False).reset_index()

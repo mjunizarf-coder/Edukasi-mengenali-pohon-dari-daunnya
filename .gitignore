@@ -1,34 +1,42 @@
-# ---------- Rahasia ----------
-# Berisi API key Roboflow, jangan pernah diunggah
+# Konfigurasi privat dan database
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
 
-# ---------- Data besar / bisa dibuat ulang ----------
-dataset/
-hasil_training/
-runs/
-pilihan_foto/
-cadangan_github/
-
-# ---------- Model ----------
-# Hanya model hasil training yang diunggah (sekitar 6 MB)
+# Data dan hasil lokal
+/dataset/
+/hasil_training/
+/hasil_audit/
+/pilihan_foto/
+/cadangan_github/
+/runs/
+/wandb/
 *.pt
 !model/best.pt
-
-# ---------- Python ----------
+*.pt.tmp
+*.onnx
+*.cache
+*.zip
 *.log
-__pycache__/
-*.pyc
-venv/
-.venv/
 
-# ---------- Sistem operasi dan editor ----------
-.DS_Store
-Thumbs.db
-desktop.ini
+# Python dan editor
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.coverage
 .vscode/
 .idea/
-
-# Database lokal dan rahasia Streamlit
-.streamlit/secrets.toml
-data/riwayat.db
+.DS_Store
+Thumbs.db
 tempCodeRunnerFile.py

@@ -3,15 +3,16 @@ Tampilan kartu pohon untuk website Streamlit (streamlit_app.py):
 ikon daun, kamus istilah, galeri foto, dan detail pohon.
 Data dibaca dari data/pohon.json dan foto dari static/foto/ (sama dengan versi laptop).
 """
+
 import base64
 import csv
 import html
 import re
-from pathlib import Path
 
 import streamlit as st
 
-FOLDER_PROYEK = Path(__file__).resolve().parent
+from pengaturan import FOLDER_PROYEK
+
 FOLDER_FOTO = FOLDER_PROYEK / "static" / "foto"
 FILE_IKON = FOLDER_PROYEK / "static" / "ikon-daun.svg"
 FILE_KREDIT = FOLDER_FOTO / "SUMBER_FOTO.csv"
@@ -25,27 +26,54 @@ ISTILAH = {
         "judul": "Jenis daun",
         "pilihan": {
             "tunggal": ("Tunggal", "Satu tangkai hanya membawa satu helai daun."),
-            "majemuk_menyirip": ("Menyirip", "Banyak anak daun tersusun di kiri dan kanan satu ibu tangkai, seperti sirip ikan."),
-            "majemuk_menyirip_ganda": ("Menyirip ganda", "Ibu tangkai bercabang lagi, dan setiap cabang membawa deretan anak daun kecil."),
-            "majemuk_menjari": ("Menjari", "Beberapa anak daun keluar dari satu titik di ujung tangkai, seperti jari tangan."),
+            "majemuk_menyirip": (
+                "Menyirip",
+                "Banyak anak daun tersusun di kiri dan kanan satu ibu tangkai, seperti sirip ikan.",
+            ),
+            "majemuk_menyirip_ganda": (
+                "Menyirip ganda",
+                "Ibu tangkai bercabang lagi, dan setiap cabang membawa deretan anak daun kecil.",
+            ),
+            "majemuk_menjari": (
+                "Menjari",
+                "Beberapa anak daun keluar dari satu titik di ujung tangkai, seperti jari tangan.",
+            ),
         },
     },
     "bentuk": {
         "judul": "Bentuk helai",
         "pilihan": {
-            "lanset": ("Lanset", "Panjang dan sempit, paling lebar di dekat pangkal lalu meruncing ke ujung."),
+            "lanset": (
+                "Lanset",
+                "Panjang dan sempit, paling lebar di dekat pangkal lalu meruncing ke ujung.",
+            ),
             "jorong": ("Jorong", "Lonjong dengan bagian terlebar tepat di tengah daun."),
-            "bulat_telur": ("Bulat telur", "Seperti telur, bagian terlebar berada di dekat pangkal daun."),
-            "bulat_telur_terbalik": ("Bulat telur terbalik", "Bagian terlebar berada di dekat ujung, lalu menyempit ke arah tangkai."),
-            "berlekuk_dua": ("Berlekuk dua", "Helai daun terbelah di ujung menjadi dua cuping, seperti sepasang sayap kupu-kupu."),
-            "memanjang": ("Memanjang", "Panjang dengan kedua sisi hampir sejajar, ujung dan pangkalnya membulat."),
+            "bulat_telur": (
+                "Bulat telur",
+                "Seperti telur, bagian terlebar berada di dekat pangkal daun.",
+            ),
+            "bulat_telur_terbalik": (
+                "Bulat telur terbalik",
+                "Bagian terlebar berada di dekat ujung, lalu menyempit ke arah tangkai.",
+            ),
+            "berlekuk_dua": (
+                "Berlekuk dua",
+                "Helai daun terbelah di ujung menjadi dua cuping, seperti sepasang sayap kupu-kupu.",
+            ),
+            "memanjang": (
+                "Memanjang",
+                "Panjang dengan kedua sisi hampir sejajar, ujung dan pangkalnya membulat.",
+            ),
         },
     },
     "tepi": {
         "judul": "Tepi daun",
         "pilihan": {
             "rata": ("Rata", "Tepi daun mulus tanpa lekukan."),
-            "bergerigi": ("Bergerigi", "Tepi daun bertoreh kecil dan runcing seperti mata gergaji."),
+            "bergerigi": (
+                "Bergerigi",
+                "Tepi daun bertoreh kecil dan runcing seperti mata gergaji.",
+            ),
             "bergelombang": ("Bergelombang", "Tepi daun naik turun seperti ombak."),
         },
     },
@@ -75,8 +103,10 @@ def ikon(nama, ukuran=48, warna=HIJAU):
     _, _, lebar, tinggi = (float(x) for x in kotak.split())
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{kotak}" style="color:{warna}">{isi}</svg>'
     data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-    return (f'<img src="data:image/svg+xml;base64,{data}" width="{ukuran * lebar / tinggi:.0f}" '
-            f'height="{ukuran}" alt="">')
+    return (
+        f'<img src="data:image/svg+xml;base64,{data}" width="{ukuran * lebar / tinggi:.0f}" '
+        f'height="{ukuran}" alt="">'
+    )
 
 
 def teks_bintang(jumlah, maks=5):
@@ -90,7 +120,10 @@ def muat_kredit():
     if not FILE_KREDIT.exists():
         return {}
     with open(FILE_KREDIT, encoding="utf-8") as f:
-        return {b["file"]: f"Foto: {b['pemotret']} ({b['lisensi']}), {b['sumber']}" for b in csv.DictReader(f)}
+        return {
+            b["file"]: f"Foto: {b['pemotret']} ({b['lisensi']}), {b['sumber']}"
+            for b in csv.DictReader(f)
+        }
 
 
 def ikon_galeri(bagian, pohon):
@@ -113,8 +146,10 @@ def tampilkan_galeri(kunci, pohon):
             if lokasi.exists():
                 st.image(str(lokasi), caption=muat_kredit().get(nama_file), width="stretch")
             else:
-                st.html(f'<div class="foto-kosong">{ikon_galeri(bagian, pohon)}'
-                        f'<p>Foto {judul[bagian].lower()} belum ada.<br>Simpan di static/foto/{html.escape(nama_file)}</p></div>')
+                st.html(
+                    f'<div class="foto-kosong">{ikon_galeri(bagian, pohon)}'
+                    f"<p>Foto {judul[bagian].lower()} belum ada.<br>Simpan di static/foto/{html.escape(nama_file)}</p></div>"
+                )
 
 
 # ---------- Kartu pohon ----------
@@ -130,10 +165,13 @@ def profil_daun_html(pohon):
         kunci = profil.get(kelompok)
         if not kunci:
             continue
-        judul = "Bentuk anak daun" if kelompok == "bentuk" and majemuk else ISTILAH[kelompok]["judul"]
+        judul = (
+            "Bentuk anak daun" if kelompok == "bentuk" and majemuk else ISTILAH[kelompok]["judul"]
+        )
         potongan.append(
             f'<div class="profil-item">{ikon(kunci, 52)}<div><small>{judul}</small>'
-            f'<b>{nama_istilah(kelompok, kunci)}</b><p>{keterangan_istilah(kelompok, kunci)}</p></div></div>')
+            f"<b>{nama_istilah(kelompok, kunci)}</b><p>{keterangan_istilah(kelompok, kunci)}</p></div></div>"
+        )
     return f'<div class="profil">{"".join(potongan)}</div>'
 
 
@@ -144,7 +182,10 @@ def tampilkan_kartu(kunci, pohon, keyakinan=None):
     famili = pohon.get("klasifikasi", {}).get("famili", "")
     st.markdown(f"*{pohon.get('nama_latin', '')}*")
     st.subheader(pohon.get("nama", kunci), anchor=False)
-    keterangan = [f"Famili {famili}" if famili else "", f"Nama lain: {pohon['nama_lain']}" if pohon.get("nama_lain") else ""]
+    keterangan = [
+        f"Famili {famili}" if famili else "",
+        f"Nama lain: {pohon['nama_lain']}" if pohon.get("nama_lain") else "",
+    ]
     if keyakinan is not None:
         keterangan.append(f"Keyakinan model {keyakinan:.0%}")
     st.caption(" · ".join(k for k in keterangan if k))
@@ -152,7 +193,8 @@ def tampilkan_kartu(kunci, pohon, keyakinan=None):
         st.write(pohon["deskripsi"])
 
     tab_daun, tab_pohon, tab_biji, tab_klas, tab_manfaat = st.tabs(
-        ["Daun", "Pohon", "Bunga dan biji", "Klasifikasi", "Manfaat"])
+        ["Daun", "Pohon", "Bunga dan biji", "Klasifikasi", "Manfaat"]
+    )
 
     with tab_daun:
         st.html(profil_daun_html(pohon))
@@ -160,8 +202,12 @@ def tampilkan_kartu(kunci, pohon, keyakinan=None):
             st.markdown("**Ciri daun**\n\n" + daftar(pohon["ciri_daun"]))
 
     with tab_pohon:
-        baris = [("Asal", pohon.get("asal")), ("Habitat", pohon.get("habitat")),
-                 ("Tinggi", pohon.get("tinggi")), ("Lokasi", pohon.get("lokasi"))]
+        baris = [
+            ("Asal", pohon.get("asal")),
+            ("Habitat", pohon.get("habitat")),
+            ("Tinggi", pohon.get("tinggi")),
+            ("Lokasi", pohon.get("lokasi")),
+        ]
         st.markdown("\n".join(f"- **{judul}:** {isi}" for judul, isi in baris if isi))
         if pohon.get("ciri_pohon"):
             st.markdown(f"**Ciri pohon**\n\n{pohon['ciri_pohon']}")

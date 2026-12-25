@@ -1,0 +1,3 @@
+# Opsional, untuk unduhan pertama di lingkungan terpisah
+roboflow>=1.1,<2
+PyYAML>=6.0.2,<7
